@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-To run the G1 checks locally:
+To run the local checks:
 
 ```sh
 npm run format:check
@@ -33,6 +33,6 @@ export WORKSHOP_BASE=/ WORKSHOP_SITE=https://workshops.example.test
 npm run build && npm run check:links && npm run test:e2e
 ```
 
-Use `npm run preview` after building to inspect the generated output. For local development without a hosting profile, unset both variables. The foundation provides the shared shell and 404. The workshop directory, detail routes, resource rendering and voting UI are scoped to G2. An empty projects or resources collection produces an expected Astro warning before approved content is added.
+Use `npm run preview` after building to inspect the generated output. For local development without a hosting profile, unset both variables. The workshop hub includes the supplied project summaries and shows forthcoming material without links. Polling stays in the coming-soon state until a provider and destination are approved.
 
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), and [deployment and distribution](docs/delivery/deployment.md). Repository licensing is pending owner approval. A license grant requires approval of the text and its scope.

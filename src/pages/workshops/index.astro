@@ -1,0 +1,22 @@
+---
+import WorkshopCard from "../../components/WorkshopCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadCatalogue } from "../../workshop-content";
+
+const catalogue = await loadCatalogue();
+---
+
+<BaseLayout title="Workshops">
+  <h1>Workshops</h1>
+  {catalogue.length ? (
+    <ul class="card-grid">
+      {catalogue.map(({ workshop }) => (
+        <li>
+          <WorkshopCard {workshop} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>Workshops are coming soon.</p>
+  )}
+</BaseLayout>

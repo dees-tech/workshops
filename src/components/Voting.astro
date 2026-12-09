@@ -1,0 +1,74 @@
+---
+import type { Project, Workshop } from "../workshop-content";
+
+interface Props {
+  voting: Workshop["data"]["voting"];
+  projects: Project[];
+}
+
+const { voting, projects } = Astro.props;
+const labels = {
+  "coming-soon": "Coming soon",
+  open: "Open",
+  closed: "Closed",
+  "results-available": "Results available",
+  "project-selected": "Project selected",
+};
+const projectName = (id: string) =>
+  projects.find(({ data }) => data.id === id)?.data.name;
+---
+
+<section id="vote" class="workshop-section" aria-labelledby="vote-title">
+  <h2 id="vote-title">Vote for the live demonstration</h2>
+  <p
+    class="status"
+    data-status={voting.state === "open" ? "Available" : undefined}
+  >
+    {labels[voting.state]}
+  </p>
+  <p>
+    Rank your preferred projects. The facilitator will identify the top three
+    using the polling provider’s scoring method and select one for the live
+    build. Time, tooling and infrastructure may inform the final choice.
+  </p>
+  {voting.state === "coming-soon" && (
+    <p>Browse the candidates while voting is being prepared.</p>
+  )}
+  {voting.state === "closed" && <p>Voting has ended.</p>}
+  {voting.state === "open" && (
+    <>
+      <p>
+        <a class="button" href={voting.url}>
+          Rank projects on {voting.provider}
+        </a>
+      </p>
+      <p>
+        {voting.privacy} <a href={voting.methodology}>How votes are scored</a>.
+      </p>
+      <p>If voting is unavailable on your device, let the facilitator know.</p>
+    </>
+  )}
+  {"shortlist" in voting && (
+    <>
+      {voting.state === "project-selected" && (
+        <p>
+          Live demonstration: <strong>{projectName(voting.selected)}</strong>.
+        </p>
+      )}
+      <h3>Top three projects</h3>
+      <ol>
+        {voting.shortlist.map((id) => (
+          <li>{projectName(id)}</li>
+        ))}
+      </ol>
+      {voting.results && (
+        <p>
+          <a href={voting.results.url}>{voting.results.label}</a>
+        </p>
+      )}
+    </>
+  )}
+  <p>
+    <a href="#projects">Browse demonstration projects</a>
+  </p>
+</section>

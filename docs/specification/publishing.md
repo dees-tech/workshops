@@ -18,6 +18,6 @@ Stable HTML detail URLs use `/workshops/<workshop-id>/resources/<resource-id>/`.
 - `draft` and `archived` produce no cards, routes, search/sitemap entries or files. Use an approved replacement notice if an archived item needs an attendee-facing explanation.
 - `coming-soon` exposes approved listing metadata only and never emits a body, destination or file.
 - `published` permits reviewed content and configured destinations. A non-published parent prevents child routes and files.
-- Display **Available** for a working destination, **Coming soon** for approved forthcoming metadata and **Unavailable** for an explicitly withdrawn or inaccessible resource. An unavailable notice uses separately approved public copy and never links to the withdrawn item.
+- Display **Available** for a working destination, **Coming soon** for approved forthcoming metadata and **Unavailable** for an explicitly withdrawn or inaccessible resource. Use a metadata-only published record with `unavailable: true` and separately approved public copy. It has no detail route, destination or file.
 
 Git history, pull requests and artifacts have their own visibility. Website status cannot protect a tracked file. Keep private drafts, facilitator notes and original submissions outside any checkout or workflow that might become public. Only public-safe metadata and approved release copies may enter the publishable repository. Review commits and history before changing repository visibility.

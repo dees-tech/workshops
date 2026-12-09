@@ -1,0 +1,23 @@
+---
+import { workshopPath } from "../config/routes";
+import { formatDate } from "../publication";
+import type { Workshop } from "../workshop-content";
+
+interface Props {
+  workshop: Workshop;
+}
+
+const { workshop } = Astro.props;
+const { title, event, date, status } = workshop.data;
+---
+
+<article class="card">
+  <p class="meta">
+    {event} <span aria-hidden="true">·</span>{" "}
+    <time datetime={date}>{formatDate(date)}</time>
+  </p>
+  <h2>
+    <a href={workshopPath(workshop.id)}>{title}</a>
+  </h2>
+  {status === "coming-soon" && <p class="status">Coming soon</p>}
+</article>

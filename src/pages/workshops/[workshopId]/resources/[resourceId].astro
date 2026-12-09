@@ -1,0 +1,66 @@
+---
+import { render } from "astro:content";
+import { downloadPath, workshopPath } from "../../../../config/routes";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { formatDate } from "../../../../publication";
+import { publishedResources } from "../../../../workshop-content";
+
+export async function getStaticPaths() {
+  return (await publishedResources()).map((resource) => ({
+    params: {
+      workshopId: resource.data.workshopId,
+      resourceId: resource.data.id,
+    },
+    props: { resource },
+  }));
+}
+
+const { resource } = Astro.props;
+const {
+  title,
+  summary,
+  workshopId,
+  updated,
+  version,
+  author,
+  download,
+  external,
+} = resource.data;
+const content = resource.body?.trim() ? await render(resource) : undefined;
+---
+
+<BaseLayout title={title}>
+  <p>
+    <a href={`${workshopPath(workshopId)}#materials`}>
+      Back to workshop materials
+    </a>
+  </p>
+  <h1>{title}</h1>
+  <p class="meta">
+    {author} <span aria-hidden="true">·</span> Updated{" "}
+    <time datetime={updated}>{formatDate(updated)}</time>{" "}
+    <span aria-hidden="true">·</span> Version {version}
+  </p>
+  <p>{summary}</p>
+  {content && (
+    <article class="prose">
+      <content.Content />
+    </article>
+  )}
+  {(download || external) && (
+    <ul class="link-list">
+      {download && (
+        <li>
+          <a href={downloadPath(resource.data, download.basename)} download>
+            {download.label}
+          </a>
+        </li>
+      )}
+      {external && (
+        <li>
+          <a href={external.url}>{external.label}</a>
+        </li>
+      )}
+    </ul>
+  )}
+</BaseLayout>

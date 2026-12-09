@@ -1,0 +1,11 @@
+---
+import { contactLinks } from "../config/contact";
+---
+
+<ul class="link-list">
+  {contactLinks.map(({ label, href }) => (
+    <li>
+      <a href={href}>{label}</a>
+    </li>
+  ))}
+</ul>

@@ -84,3 +84,150 @@ h1 {
     padding: 0;
   }
 }
+
+.site-nav,
+.site-nav ul,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small) var(--space-medium);
+}
+
+.site-nav {
+  justify-content: space-between;
+}
+
+.site-nav > a {
+  font-weight: 700;
+}
+
+.site-nav ul,
+.card-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  padding: clamp(1.2rem, 5vw, 3.5rem);
+}
+
+.hero h1 {
+  margin: 0.25em 0;
+  letter-spacing: -0.035em;
+}
+
+.hero p {
+  max-inline-size: 62ch;
+}
+
+.actions {
+  margin-top: var(--space-medium);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-link);
+  border-radius: 0.5rem;
+  background: var(--color-link);
+  color: var(--color-surface);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button.secondary {
+  background: var(--color-surface);
+  color: var(--color-link);
+}
+
+.workshop-section {
+  margin-top: clamp(2.4rem, 5vw, 4rem);
+}
+
+.workshop-section > p,
+.prose {
+  max-inline-size: 70ch;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.85rem;
+}
+
+.card {
+  box-sizing: border-box;
+  height: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.7rem;
+  background: var(--color-surface);
+  padding: var(--space-medium);
+  overflow-wrap: anywhere;
+}
+
+.card h2,
+.card h3,
+.card p {
+  margin: 0 0 0.55rem;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.meta {
+  color: #40516c;
+  font-size: 0.95rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: 0.3rem;
+  background: #e8edf5;
+  color: #2b3d56;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.status[data-status="Available"] {
+  color: #164533;
+  background: #dcefe6;
+}
+
+dt {
+  font-weight: 650;
+}
+dd {
+  margin: 0 0 var(--space-small);
+}
+.prose pre {
+  overflow-x: auto;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media print {
+  .actions,
+  .button {
+    display: none;
+  }
+  .hero,
+  .card {
+    border-color: #888;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}

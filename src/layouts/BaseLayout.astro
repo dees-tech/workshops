@@ -27,8 +27,18 @@ const canonical =
     </a>
     <header>
       <div class="shell">
-        <nav aria-label="Main">
-          <a href={home}>Dee's Technologies workshops</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href={home}>Dee's Technologies</a>
+          <ul>
+            <li>
+              <a href={sitePath(import.meta.env.BASE_URL, "workshops/")}>
+                Workshops
+              </a>
+            </li>
+            <li>
+              <a href={sitePath(import.meta.env.BASE_URL, "about/")}>About</a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>

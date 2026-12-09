@@ -1,0 +1,47 @@
+---
+import type { Project } from "../workshop-content";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section
+  id="projects"
+  class="workshop-section"
+  aria-labelledby="projects-title"
+>
+  <h2 id="projects-title">Demonstration projects</h2>
+  {projects.length === 0 && <p>Candidate projects are coming soon.</p>}
+  <ul class="card-grid">
+    {projects.map(({ data }) => (
+      <li>
+        <article class="card">
+          <p class="meta">{data.id}</p>
+          <h3>{data.name}</h3>
+          <p>{data.description}</p>
+          {data.status === "published" && data.details ? (
+            <dl>
+              <dt>Problem</dt>
+              <dd>{data.details.problem}</dd>
+              <dt>Intended users</dt>
+              <dd>{data.details.users.join(", ")}</dd>
+              <dt>Core user journey</dt>
+              <dd>{data.details.journey}</dd>
+              {data.details.aiCapability && (
+                <>
+                  <dt>AI capability</dt>
+                  <dd>{data.details.aiCapability}</dd>
+                </>
+              )}
+            </dl>
+          ) : (
+            <p class="status">Details coming soon</p>
+          )}
+        </article>
+      </li>
+    ))}
+  </ul>
+</section>

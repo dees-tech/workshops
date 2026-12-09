@@ -1,5 +1,6 @@
 import { lstat, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { canPublish } from "./publication";
 import type { z } from "zod";
 import type {
   projectSchema,
@@ -59,15 +60,21 @@ export async function validateContent(
   const knownResources = new Set<string>();
   for (const { id, data, body } of resources) {
     const key = `${data.workshopId}/${data.id}`;
+    const workshop = knownWorkshops.get(data.workshopId);
     if (
       knownResources.has(key) ||
-      !knownWorkshops.has(data.workshopId) ||
+      !workshop ||
       !id.startsWith(`${data.workshopId}/`)
     ) {
       throw new Error(`Duplicate resource or invalid workshop path: ${key}`);
     }
     knownResources.add(key);
-    if (data.status !== "published") continue;
+    if (data.unavailable && body?.trim()) {
+      throw new Error(
+        `Unavailable notice must contain listing copy only: ${key}`,
+      );
+    }
+    if (!canPublish(workshop.status, data.status) || data.unavailable) continue;
 
     if (!body?.trim() && !data.external && !data.download) {
       throw new Error(
@@ -92,6 +99,7 @@ export async function validateContent(
   }
 
   for (const { data } of workshops) {
+    if (data.status !== "published") continue;
     const vote = data.voting;
     if (!("shortlist" in vote)) continue;
     for (const id of vote.shortlist) {

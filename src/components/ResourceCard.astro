@@ -1,0 +1,28 @@
+---
+import { resourcePath } from "../config/routes";
+import { resourceAvailability } from "../publication";
+import type { Resource } from "../workshop-content";
+
+interface Props {
+  resource: Resource;
+  workshopStatus: string;
+}
+
+const { resource, workshopStatus } = Astro.props;
+const data = resource.data;
+const status = resourceAvailability(workshopStatus, data);
+---
+
+<article class="card">
+  <p class="status" data-status={status}>
+    {status}
+  </p>
+  <h3>
+    {status === "Available" ? (
+      <a href={resourcePath(data.workshopId, data.id)}>{data.title}</a>
+    ) : (
+      data.title
+    )}
+  </h3>
+  {status !== "Coming soon" && <p>{data.summary}</p>}
+</article>

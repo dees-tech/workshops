@@ -1,0 +1,130 @@
+---
+import ContactLinks from "../../../components/ContactLinks.astro";
+import Projects from "../../../components/Projects.astro";
+import ResourceCard from "../../../components/ResourceCard.astro";
+import Voting from "../../../components/Voting.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatDate } from "../../../publication";
+import { loadCatalogue } from "../../../workshop-content";
+
+export async function getStaticPaths() {
+  return (await loadCatalogue()).map((props) => ({
+    params: { workshopId: props.workshop.id },
+    props,
+  }));
+}
+
+const { workshop, resources, projects } = Astro.props;
+const { title, event, date, facilitator, voting, status } = workshop.data;
+const agenda =
+  workshop.data.agenda?.toSorted((a, b) => a.order - b.order) ?? [];
+const learning = resources.filter(
+  ({ data }) => data.type !== "further-learning",
+);
+const further = resources.filter(
+  ({ data }) => data.type === "further-learning",
+);
+---
+
+<BaseLayout title={title}>
+  <section class="hero" aria-labelledby="workshop-title">
+    <p class="meta">
+      {event} <span aria-hidden="true">·</span>{" "}
+      <time datetime={date}>{formatDate(date)}</time>
+    </p>
+    <h1 id="workshop-title">{title}</h1>
+    <p>
+      <strong>{facilitator.name}</strong>
+      <br />
+      {facilitator.designation}
+    </p>
+    {status === "published" ? (
+      <nav class="actions" aria-label="On this workshop page">
+        <a class="button" href="#vote">
+          Live demonstration vote
+        </a>
+        <a class="button secondary" href="#materials">
+          Learning materials
+        </a>
+        <a href="#agenda">Agenda</a>
+      </nav>
+    ) : (
+      <p class="status">Coming soon</p>
+    )}
+  </section>
+
+  {status === "published" && (
+    <>
+      <section
+        id="agenda"
+        class="workshop-section"
+        aria-labelledby="agenda-title"
+      >
+        <h2 id="agenda-title">Agenda</h2>
+        {agenda.length ? (
+          <ol>
+            {agenda.map(({ label, time }) => (
+              <li>
+                {time && (
+                  <>
+                    <time datetime={time.local}>{time.local}</time> (
+                    {time.timeZone}){" — "}
+                  </>
+                )}
+                {label}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="status">Coming soon</p>
+        )}
+      </section>
+      <Voting {voting} {projects} />
+      <section
+        id="materials"
+        class="workshop-section"
+        aria-labelledby="materials-title"
+      >
+        <h2 id="materials-title">Learning materials</h2>
+        {learning.length ? (
+          <ul class="card-grid">
+            {learning.map((resource) => (
+              <li>
+                <ResourceCard {resource} workshopStatus={status} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="status">Coming soon</p>
+        )}
+      </section>
+      <Projects {projects} />
+      <section
+        id="further-learning"
+        class="workshop-section"
+        aria-labelledby="further-learning-title"
+      >
+        <h2 id="further-learning-title">Tools and further learning</h2>
+        {further.length ? (
+          <ul class="card-grid">
+            {further.map((resource) => (
+              <li>
+                <ResourceCard {resource} workshopStatus={status} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="status">Coming soon</p>
+        )}
+      </section>
+      <section
+        id="contact"
+        class="workshop-section"
+        aria-labelledby="contact-title"
+      >
+        <h2 id="contact-title">Continue the conversation</h2>
+        <ContactLinks />
+      </section>
+    </>
+  )}
+</BaseLayout>
