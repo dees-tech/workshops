@@ -2,7 +2,7 @@
 
 A reusable, public, mobile-first resource hub for Dee's Technologies workshops. The first workshop is **Vibe Coding: From Idea to Working Software** at the TWB AI Innovation Hackathon 2026 on 11 December 2026, facilitated by Oladipupo Aina, Founder & Director, Dee's Technologies.
 
-The repository is local and at the G0 review gate. Start with the [product specification](docs/specification/product.md), [architecture](docs/architecture/system.md), [publishing contract](docs/specification/publishing.md), and [delivery plan](docs/delivery/plan.md). The [acceptance criteria](docs/quality/acceptance.md) define the evidence needed at release.
+The local repository is named `workshops`. G0 was approved on 9 December 2026. Start with the [product specification](docs/specification/product.md), [architecture](docs/architecture/system.md), [publishing contract](docs/specification/publishing.md), and [delivery plan](docs/delivery/plan.md). The [acceptance criteria](docs/quality/acceptance.md) define the evidence needed at release.
 
 ## Local development
 

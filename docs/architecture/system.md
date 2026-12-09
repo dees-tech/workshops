@@ -7,7 +7,7 @@ Generate directory and workshop routes from approved workshop records. Share rou
 ## Proposed repository layout
 
 ```text
-dees-tech-workshops/
+workshops/
 ├── AGENTS.md, README.md, CONTRIBUTING.md, SECURITY.md
 ├── LICENSE                           # after license approval
 ├── package.json, package-lock.json, astro.config.mjs, tsconfig.json

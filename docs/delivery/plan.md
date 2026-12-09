@@ -9,6 +9,10 @@ Each gate ends with a recorded owner decision. Report the revision, scope, evide
 5. **G4 Quality and readiness.** Run CI-equivalent checks, verify both hosting profiles and review privacy, security, accessibility and rollback. Produce an evidence-based readiness report with any approved residual risks.
 6. **G5 Publication.** Obtain explicit permission for the remote, visibility and production destination. Publish from the approved branch, complete production smoke tests, confirm the canonical URL and generate the distribution QR.
 
-## G0 review decisions
+## G0 approval
 
-Approve the G1 scope, static architecture, publication contract and acceptance criteria. Confirm the event facts and proposed local main branch. Confirm the intended branding treatment or approve the provisional one for implementation. Confirm owners for content and voting and the minimum event-day content. Decide licensing scope and text before adding a license. Remote creation/connection, visibility, publication, deployment and final QR distribution each depend on the approved G5 release.
+The owner approved G0 on 9 December 2026 and directed that the local repository be renamed to `workshops`.
+
+## Decisions to track
+
+Carry the approved G0 specifications into G1. Confirm the intended branding treatment or approve the provisional one for implementation. Confirm owners for content and voting and the minimum event-day content. Decide licensing scope and text before adding a license. Remote creation/connection, visibility, publication, deployment and final QR distribution each depend on the approved G5 release.
