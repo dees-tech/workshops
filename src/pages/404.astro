@@ -1,0 +1,13 @@
+---
+import { sitePath } from "../config/site.mjs";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" indexable={false}>
+  <h1>Page not found</h1>
+  <p>
+    <a href={sitePath(import.meta.env.BASE_URL)}>
+      Return to workshop resources
+    </a>
+  </p>
+</BaseLayout>

@@ -2,7 +2,7 @@
 
 ## Canonical source and routing
 
-Store public workshop metadata in `src/content/workshops/<workshop-id>.yaml`. Collection loaders read resource Markdown and project records from the corresponding `workshops/<workshop-id>/` tree. Store one canonical record per item. Resource cards, detail pages and download listings derive from it. Keep filenames and routes stable when display titles change.
+Store public workshop metadata in `src/content/workshops/<workshop-id>.yaml`. Collection loaders read resource Markdown, metadata-only resource YAML and `.project.json` records from the corresponding `workshops/<workshop-id>/` tree. Place resource metadata in Markdown frontmatter or a standalone YAML file in the appropriate material category. Keep project JSON in `demo-projects/`. Store one canonical record per item. Resource cards, detail pages and download listings derive from it. Keep filenames and routes stable when display titles change.
 
 ## Contract fields
 

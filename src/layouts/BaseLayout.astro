@@ -1,0 +1,44 @@
+---
+import { companyLinkedIn, companyName, sitePath } from "../config/site.mjs";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  indexable?: boolean;
+}
+
+const { title, indexable = true } = Astro.props;
+const home = sitePath(import.meta.env.BASE_URL);
+const canonical =
+  Astro.site && indexable ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <title>{title} | {companyName}</title>
+    {canonical && <link rel="canonical" href={canonical.href} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+    <header>
+      <div class="shell">
+        <nav aria-label="Main">
+          <a href={home}>Dee's Technologies workshops</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="shell">
+        <a href={companyLinkedIn}>{companyName} on LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>

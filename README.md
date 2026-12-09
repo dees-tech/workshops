@@ -6,6 +6,33 @@ The local repository is named `workshops`. G0 was approved on 9 December 2026. S
 
 ## Local development
 
-Review the G0 documents directly in the repository. Following G1 approval, use the pinned Node version and npm lockfile. Run `npm ci`, `npm run dev`, `npm run check`, and `npm run build` from the root. G1 will define the scripts and local preview instructions and establish the Playwright browser install step.
+Use Node 24.23.0 (`nvm use` or an equivalent version manager).
+
+```sh
+npm ci
+npm run dev
+```
+
+To run the G1 checks locally:
+
+```sh
+npm run format:check
+npm run lint
+npm run check
+npm test
+npx playwright install chromium
+```
+
+Run the static build, link check, and browser tests with the same profile throughout. The origins below are test fixtures.
+
+```sh
+export WORKSHOP_BASE=/workshops WORKSHOP_SITE=https://example.github.io
+npm run build && npm run check:links && npm run test:e2e
+
+export WORKSHOP_BASE=/ WORKSHOP_SITE=https://workshops.example.test
+npm run build && npm run check:links && npm run test:e2e
+```
+
+Use `npm run preview` after building to inspect the generated output. For local development without a hosting profile, unset both variables. The foundation provides the shared shell and 404. The workshop directory, detail routes, resource rendering and voting UI are scoped to G2. An empty projects or resources collection produces an expected Astro warning before approved content is added.
 
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), and [deployment and distribution](docs/delivery/deployment.md). Repository licensing is pending owner approval. A license grant requires approval of the text and its scope.

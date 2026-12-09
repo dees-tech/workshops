@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import { validateContent } from "../content-validation";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+await validateContent(
+  await getCollection("workshops"),
+  await getCollection("resources"),
+  await getCollection("projects"),
+);
+---
+
+<BaseLayout title="Workshop resources">
+  <h1>Workshop resources</h1>
+  <p>Learning materials and activities from Dee's Technologies workshops.</p>
+</BaseLayout>
