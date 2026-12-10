@@ -1,7 +1,6 @@
 ---
 import ContactLinks from "../../../components/ContactLinks.astro";
 import Projects from "../../../components/Projects.astro";
-import ResourceCard from "../../../components/ResourceCard.astro";
 import Voting from "../../../components/Voting.astro";
 import { resourcePath } from "../../../config/routes";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -19,23 +18,55 @@ const { workshop, resources, projects } = Astro.props;
 const { title, event, date, facilitator, voting, status } = workshop.data;
 const agenda =
   workshop.data.agenda?.toSorted((a, b) => a.order - b.order) ?? [];
-const briefIds = new Set(projects.map(({ data }) => data.briefResourceId));
 const available = new Map(
   resources
     .filter(({ data }) => data.status === "published" && !data.unavailable)
     .map((resource) => [resource.data.id, resource]),
 );
-const materialLink = (id: string) =>
-  available.has(id) ? resourcePath(workshop.id, id) : undefined;
-const overview = materialLink("workshop-overview");
-const curriculum = materialLink("workshop-curriculum");
-const votingGuide = materialLink("audience-voting");
-const learning = resources.filter(
-  ({ data }) => data.type !== "further-learning" && !briefIds.has(data.id),
-);
-const further = resources.filter(
-  ({ data }) => data.type === "further-learning",
-);
+const published = (id: string) => {
+  const resource = available.get(id);
+  if (!resource) return undefined;
+  return {
+    title: resource.data.title,
+    summary: resource.data.summary,
+    href: resourcePath(workshop.id, id),
+  };
+};
+const startHere = [
+  published("participant-workbook"),
+  published("prompt-library"),
+  published("countdown-timer"),
+].filter((item) => item !== undefined);
+const understand = [
+  published("software-development-foundations"),
+  published("build-framework"),
+  published("working-software"),
+].filter((item) => item !== undefined);
+const plan = [
+  published("product-definition-canvas"),
+  published("technical-architecture"),
+  published("ai-tool-selection"),
+  published("hackathon-execution-playbook"),
+].filter((item) => item !== undefined);
+const starterKits = published("starter-repositories");
+const standaloneStarter = published("standalone-web-app-starter");
+const fullStackStarter = published("full-stack-web-app-starter");
+const build = [
+  published("agent-instructions"),
+  published("effective-prompting"),
+  published("comprehensive-prompt-library"),
+].filter((item) => item !== undefined);
+const checkAndShip = [
+  published("working-software-checklist"),
+  published("deployment-guide"),
+  published("software-maturity"),
+].filter((item) => item !== undefined);
+const pitch = published("pitch-template");
+const overview = published("workshop-overview");
+const learningResources = published("learning-resources");
+const curriculum = published("workshop-curriculum");
+const votingGuide = published("audience-voting");
+const presentation = resources.find(({ data }) => data.id === "presentation");
 ---
 
 <BaseLayout title={title}>
@@ -52,14 +83,14 @@ const further = resources.filter(
     </p>
     {status === "published" ? (
       <nav class="actions" aria-label="On this workshop page">
-        <a class="button" href="#vote">
-          Live demonstration vote
+        <a class="button" href="#start">
+          Start here
         </a>
         <a class="button secondary" href="#materials">
-          Learning materials
+          All materials
         </a>
+        <a href="#projects">Projects</a>
         <a href="#agenda">Agenda</a>
-        {overview && <a href={overview}>Workshop overview</a>}
       </nav>
     ) : (
       <p class="status">Coming soon</p>
@@ -67,7 +98,118 @@ const further = resources.filter(
   </section>
 
   {status === "published" && (
+    <nav class="stage-nav" aria-label="Workshop stages">
+      <a href="#start">Start</a>
+      <a href="#build">Build</a>
+      <a href="#projects">Projects</a>
+      <a href="#materials">All resources</a>
+    </nav>
+  )}
+
+  {status === "published" && (
     <>
+      <section
+        id="start"
+        class="workshop-section"
+        aria-labelledby="start-title"
+      >
+        <h2 id="start-title">Start here</h2>
+        <ul class="card-grid start-grid">
+          {startHere.map((item) => (
+            <li>
+              <article class="card">
+                <h3>
+                  <a href={item.href}>{item.title}</a>
+                </h3>
+                <p>{item.summary}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div id="further-learning">
+        <section
+          id="materials"
+          class="workshop-section"
+          aria-labelledby="materials-title"
+        >
+          <h2 id="materials-title">Learning path</h2>
+          <section aria-labelledby="understand-title">
+            <h3 id="understand-title">Understand</h3>
+            <ul class="stage-list">
+              {understand.map((item) => (
+                <li>
+                  <a href={item.href}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="plan-title">
+            <h3 id="plan-title">Plan</h3>
+            <ul class="stage-list">
+              {plan.map((item) => (
+                <li>
+                  <a href={item.href}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="build">
+            <h3 id="build">Build</h3>
+            <ul class="stage-list">
+              {starterKits && (
+                <li>
+                  <a href={starterKits.href}>{starterKits.title}</a>
+                  <ul>
+                    {standaloneStarter && (
+                      <li>
+                        <a href={standaloneStarter.href}>
+                          {standaloneStarter.title}
+                        </a>
+                      </li>
+                    )}
+                    {fullStackStarter && (
+                      <li>
+                        <a href={fullStackStarter.href}>
+                          {fullStackStarter.title}
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                </li>
+              )}
+              {build.map((item) => (
+                <li>
+                  <a href={item.href}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="check-title">
+            <h3 id="check-title">Check and ship</h3>
+            <ul class="stage-list">
+              {checkAndShip.map((item) => (
+                <li>
+                  <a href={item.href}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="pitch-title">
+            <h3 id="pitch-title">Pitch</h3>
+            <ul class="stage-list">
+              {pitch && (
+                <li>
+                  <a href={pitch.href}>{pitch.title}</a>
+                </li>
+              )}
+            </ul>
+          </section>
+        </section>
+      </div>
+      <Projects {projects} briefs={available}>
+        <Voting {voting} {projects} guide={votingGuide?.href} />
+      </Projects>
       <section
         id="agenda"
         class="workshop-section"
@@ -93,47 +235,29 @@ const further = resources.filter(
         )}
         {curriculum && (
           <p>
-            <a href={curriculum}>View the proposed curriculum</a>
+            <a href={curriculum.href}>View the proposed curriculum</a>
           </p>
         )}
       </section>
-      <Voting {voting} {projects} guide={votingGuide} />
-      <section
-        id="materials"
-        class="workshop-section"
-        aria-labelledby="materials-title"
-      >
-        <h2 id="materials-title">Learning materials</h2>
-        {learning.length ? (
-          <ul class="card-grid">
-            {learning.map((resource) => (
-              <li>
-                <ResourceCard {resource} workshopStatus={status} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="status">Coming soon</p>
-        )}
-      </section>
-      <Projects {projects} briefs={available} />
-      <section
-        id="further-learning"
-        class="workshop-section"
-        aria-labelledby="further-learning-title"
-      >
-        <h2 id="further-learning-title">Tools and further learning</h2>
-        {further.length ? (
-          <ul class="card-grid">
-            {further.map((resource) => (
-              <li>
-                <ResourceCard {resource} workshopStatus={status} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="status">Coming soon</p>
-        )}
+      <section id="more" class="workshop-section" aria-labelledby="more-title">
+        <h2 id="more-title">More</h2>
+        <ul class="stage-list">
+          {overview && (
+            <li>
+              <a href={overview.href}>Workshop overview</a>
+            </li>
+          )}
+          {learningResources && (
+            <li>
+              <a href={learningResources.href}>{learningResources.title}</a>
+            </li>
+          )}
+          {presentation && (
+            <li>
+              {presentation.data.title} <span class="status">Coming soon</span>
+            </li>
+          )}
+        </ul>
       </section>
       <section
         id="contact"

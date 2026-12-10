@@ -16,26 +16,29 @@ test("mobile attendees can reach the workshop and its essential sections without
   ).toBeVisible();
   await expect(page.getByText("11 December 2026")).toBeVisible();
 
-  await page
-    .getByRole("link", { name: "Learning materials", exact: true })
-    .click();
+  await page.getByRole("link", { name: "All materials", exact: true }).click();
   await expect(page).toHaveURL(/#materials$/);
-  const materials = page.getByRole("region", { name: "Learning materials" });
-  const workbook = materials
-    .getByRole("article")
-    .filter({ hasText: "Participant workbook" });
-  await expect(workbook.getByText("Available", { exact: true })).toBeVisible();
+  const materials = page.getByRole("region", { name: "Learning path" });
   await expect(
-    workbook.getByRole("link", { name: "Participant workbook" }),
+    materials.getByRole("link", { name: "Software development foundations" }),
+  ).toBeVisible();
+  const start = page.getByRole("region", { name: "Start here" });
+  await expect(
+    start.getByRole("link", { name: "Participant workbook" }),
   ).toHaveAttribute("href", /\/resources\/participant-workbook\/$/);
-  const presentation = materials
-    .getByRole("article")
+  await expect(page.getByText("Available", { exact: true })).toHaveCount(0);
+  const presentation = page
+    .getByRole("region", { name: "More" })
+    .getByRole("listitem")
     .filter({ hasText: "Workshop presentation" });
   await expect(presentation.getByText("Coming soon")).toBeVisible();
   await expect(presentation.getByRole("link")).toHaveCount(0);
 
-  await page.getByRole("link", { name: "Live demonstration vote" }).click();
-  await expect(page).toHaveURL(/#vote$/);
+  await page
+    .getByRole("navigation", { name: "On this workshop page" })
+    .getByRole("link", { name: "Projects", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#projects$/);
   const voting = page.getByRole("region", {
     name: "Vote for the live demonstration",
   });
@@ -93,13 +96,11 @@ test("the workshop links to both versioned starter downloads and their demos", a
     },
   ];
 
-  await page.goto("workshops/vibe-coding-2026/#further-learning");
+  await page.goto("workshops/vibe-coding-2026/#materials");
 
   for (const { title, name, zip } of kits) {
-    const tools = page.getByRole("region", {
-      name: "Tools and further learning",
-    });
-    await tools.getByRole("link", { name: title, exact: true }).click();
+    const build = page.getByRole("region", { name: "Build" });
+    await build.getByRole("link", { name: title, exact: true }).click();
     await expect(
       page.getByRole("link", { name: `Download the ${name} starter ZIP` }),
     ).toHaveAttribute(

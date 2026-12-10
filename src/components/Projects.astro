@@ -17,7 +17,7 @@ const { projects, briefs } = Astro.props;
 >
   <h2 id="projects-title">Demonstration projects</h2>
   {projects.length === 0 && <p>Candidate projects are coming soon.</p>}
-  <ul class="card-grid">
+  <ul class="card-grid project-grid">
     {projects.map(({ data }) => (
       <li>
         <article class="card">
@@ -52,4 +52,5 @@ const { projects, briefs } = Astro.props;
       </li>
     ))}
   </ul>
+  <slot />
 </section>

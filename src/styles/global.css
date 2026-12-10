@@ -129,6 +129,49 @@ h1 {
   margin-top: var(--space-medium);
 }
 
+.stage-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-top: var(--space-medium);
+  padding-block: 0.55rem;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.stage-nav a {
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.stage-nav a:hover {
+  text-decoration: underline;
+}
+
+.stage-nav a:focus-visible {
+  outline-offset: 2px;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+#start,
+#build,
+#materials,
+#projects,
+#vote,
+#agenda,
+#more,
+#contact,
+#further-learning {
+  scroll-margin-top: 5rem;
+}
+
 .button {
   display: inline-block;
   padding: 0.55rem 0.9rem;
@@ -162,6 +205,66 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 0.85rem;
+}
+
+.start-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .start-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .start-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stage-list {
+  margin: 0 0 var(--space-medium);
+  padding-inline-start: 1.2rem;
+}
+
+.stage-list li {
+  margin-block: 0.2rem;
+}
+
+.stage-list ul {
+  margin: 0.15rem 0 0.35rem;
+  padding-inline-start: 1.2rem;
+}
+
+.stage-list + .stage-list,
+section + section > .stage-list {
+  margin-top: 0;
+}
+
+#materials h3 {
+  margin: var(--space-medium) 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+#materials section:first-of-type h3 {
+  margin-top: 0;
 }
 
 .card {
@@ -220,7 +323,8 @@ dd {
 
 @media print {
   .actions,
-  .button {
+  .button,
+  .stage-nav {
     display: none;
   }
   .hero,
