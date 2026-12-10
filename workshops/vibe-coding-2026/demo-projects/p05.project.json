@@ -3,5 +3,6 @@
   "id": "P05",
   "name": "CommunityCare",
   "description": "Community needs and resource matching.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p05"
 }

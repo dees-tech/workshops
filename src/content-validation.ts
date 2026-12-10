@@ -89,6 +89,14 @@ export async function validateContent(
   for (const { id, data } of projects) {
     const key = `${data.workshopId}/${data.id}`;
     if (
+      data.briefResourceId &&
+      !knownResources.has(`${data.workshopId}/${data.briefResourceId}`)
+    ) {
+      throw new Error(
+        `Project brief must reference a resource in its workshop: ${key}`,
+      );
+    }
+    if (
       knownProjects.has(key) ||
       !knownWorkshops.has(data.workshopId) ||
       !id.startsWith(`${data.workshopId}/`)

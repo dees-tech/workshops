@@ -3,5 +3,6 @@
   "id": "P03",
   "name": "StockWise",
   "description": "Small business inventory management.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p03"
 }

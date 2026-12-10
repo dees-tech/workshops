@@ -2,6 +2,7 @@
   "workshopId": "vibe-coding-2026",
   "id": "P07",
   "name": "BizAssist",
-  "description": "Small business customer enquiry management.",
-  "status": "published"
+  "description": "Single-user customer enquiry management with manual response preparation.",
+  "status": "published",
+  "briefResourceId": "a04-p07"
 }

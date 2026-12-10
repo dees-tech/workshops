@@ -3,5 +3,6 @@
   "id": "P08",
   "name": "FoodLink",
   "description": "Surplus food and donation matching.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p08"
 }

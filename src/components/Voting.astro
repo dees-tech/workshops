@@ -4,9 +4,10 @@ import type { Project, Workshop } from "../workshop-content";
 interface Props {
   voting: Workshop["data"]["voting"];
   projects: Project[];
+  guide?: string;
 }
 
-const { voting, projects } = Astro.props;
+const { voting, projects, guide } = Astro.props;
 const labels = {
   "coming-soon": "Coming soon",
   open: "Open",
@@ -30,6 +31,11 @@ const projectName = (id: string) =>
     Rank your preferred projects. The facilitator will identify the top three
     using the polling provider’s scoring method and select one for the live
     build. Time, tooling and infrastructure may inform the final choice.
+  </p>
+  <p>
+    If a tie affects the shortlist, the facilitator may choose between tied
+    candidates based on technical feasibility, available time and resources.
+    Review the selection rules before voting.
   </p>
   {voting.state === "coming-soon" && (
     <p>Browse the candidates while voting is being prepared.</p>
@@ -67,6 +73,11 @@ const projectName = (id: string) =>
         </p>
       )}
     </>
+  )}
+  {guide && (
+    <p>
+      <a href={guide}>Read the voting instructions</a>
+    </p>
   )}
   <p>
     <a href="#projects">Browse demonstration projects</a>

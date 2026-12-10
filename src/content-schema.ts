@@ -138,6 +138,7 @@ export const projectSchema = z.strictObject({
   name: label,
   description: label,
   status,
+  briefResourceId: slug.optional(),
   details: z
     .strictObject({
       problem: label,

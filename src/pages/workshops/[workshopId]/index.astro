@@ -3,6 +3,7 @@ import ContactLinks from "../../../components/ContactLinks.astro";
 import Projects from "../../../components/Projects.astro";
 import ResourceCard from "../../../components/ResourceCard.astro";
 import Voting from "../../../components/Voting.astro";
+import { resourcePath } from "../../../config/routes";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { formatDate } from "../../../publication";
 import { loadCatalogue } from "../../../workshop-content";
@@ -18,8 +19,19 @@ const { workshop, resources, projects } = Astro.props;
 const { title, event, date, facilitator, voting, status } = workshop.data;
 const agenda =
   workshop.data.agenda?.toSorted((a, b) => a.order - b.order) ?? [];
+const briefIds = new Set(projects.map(({ data }) => data.briefResourceId));
+const available = new Map(
+  resources
+    .filter(({ data }) => data.status === "published" && !data.unavailable)
+    .map((resource) => [resource.data.id, resource]),
+);
+const materialLink = (id: string) =>
+  available.has(id) ? resourcePath(workshop.id, id) : undefined;
+const overview = materialLink("workshop-overview");
+const curriculum = materialLink("workshop-curriculum");
+const votingGuide = materialLink("audience-voting");
 const learning = resources.filter(
-  ({ data }) => data.type !== "further-learning",
+  ({ data }) => data.type !== "further-learning" && !briefIds.has(data.id),
 );
 const further = resources.filter(
   ({ data }) => data.type === "further-learning",
@@ -47,6 +59,7 @@ const further = resources.filter(
           Learning materials
         </a>
         <a href="#agenda">Agenda</a>
+        {overview && <a href={overview}>Workshop overview</a>}
       </nav>
     ) : (
       <p class="status">Coming soon</p>
@@ -78,8 +91,13 @@ const further = resources.filter(
         ) : (
           <p class="status">Coming soon</p>
         )}
+        {curriculum && (
+          <p>
+            <a href={curriculum}>View the proposed curriculum</a>
+          </p>
+        )}
       </section>
-      <Voting {voting} {projects} />
+      <Voting {voting} {projects} guide={votingGuide} />
       <section
         id="materials"
         class="workshop-section"
@@ -98,7 +116,7 @@ const further = resources.filter(
           <p class="status">Coming soon</p>
         )}
       </section>
-      <Projects {projects} />
+      <Projects {projects} briefs={available} />
       <section
         id="further-learning"
         class="workshop-section"

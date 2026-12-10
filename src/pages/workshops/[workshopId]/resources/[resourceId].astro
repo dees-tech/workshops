@@ -1,4 +1,5 @@
 ---
+import CopyCode from "../../../../components/CopyCode.astro";
 import { render } from "astro:content";
 import { downloadPath, workshopPath } from "../../../../config/routes";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
@@ -43,7 +44,12 @@ const content = resource.body?.trim() ? await render(resource) : undefined;
   </p>
   <p>{summary}</p>
   {content && (
-    <article class="prose">
+    <article
+      class="prose"
+      data-copy-code={
+        ["prompt", "template", "demo"].includes(resource.data.type) || undefined
+      }
+    >
       <content.Content />
     </article>
   )}
@@ -63,4 +69,5 @@ const content = resource.body?.trim() ? await render(resource) : undefined;
       )}
     </ul>
   )}
+  <CopyCode />
 </BaseLayout>

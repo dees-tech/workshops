@@ -1,11 +1,13 @@
 ---
-import type { Project } from "../workshop-content";
+import { resourcePath } from "../config/routes";
+import type { Project, Resource } from "../workshop-content";
 
 interface Props {
   projects: Project[];
+  briefs: Map<string, Resource>;
 }
 
-const { projects } = Astro.props;
+const { projects, briefs } = Astro.props;
 ---
 
 <section
@@ -22,7 +24,13 @@ const { projects } = Astro.props;
           <p class="meta">{data.id}</p>
           <h3>{data.name}</h3>
           <p>{data.description}</p>
-          {data.status === "published" && data.details ? (
+          {data.status === "published" &&
+          data.briefResourceId &&
+          briefs.has(data.briefResourceId) ? (
+            <a href={resourcePath(data.workshopId, data.briefResourceId)}>
+              Read the {data.name} brief
+            </a>
+          ) : data.status === "published" && data.details ? (
             <dl>
               <dt>Problem</dt>
               <dd>{data.details.problem}</dd>

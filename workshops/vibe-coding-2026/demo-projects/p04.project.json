@@ -3,5 +3,6 @@
   "id": "P04",
   "name": "EventHub",
   "description": "Event registration and attendance management.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p04"
 }

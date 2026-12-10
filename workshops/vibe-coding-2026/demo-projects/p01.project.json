@@ -3,5 +3,6 @@
   "id": "P01",
   "name": "SkillConnect",
   "description": "Community skills marketplace.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p01"
 }

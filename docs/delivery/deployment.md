@@ -13,3 +13,33 @@ Once the confirmed production workshop URL works over HTTPS, use an approved off
 - [Astro Pages configuration](https://docs.astro.build/en/guides/deploy/github/)
 - [GitHub Pages workflow permissions and artifacts](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
+
+## B-G5 publication checklist
+
+- [ ] Record approval of the repository remote and visibility, release branch
+      and revision, hosting destination and profile, and publication inventory.
+- [ ] Confirm Pages availability for the approved repository and ensure intended
+      public access. Set the production origin and the repository base or root
+      base. Approve any domain and DNS changes separately.
+- [ ] Review and pin the Pages actions. Keep validation read-only. Restrict
+      deployment to the approved branch and environment, with only the deploy
+      job receiving Pages write and OIDC permissions.
+- [ ] Re-run clean validation on the exact revision. Inspect the generated
+      artifact for private files, test fixtures and placeholders. Record the
+      build settings and retain the approved revision and artifact for recovery.
+- [ ] Confirm whether voting should stay Coming soon for the initial release.
+      Follow the [polling rehearsal](polling.md) before opening it.
+- [ ] Publish the approved static artifact. Check HTTPS, direct workshop access,
+      internal navigation, each available material type, copy and manual
+      fallback, expected voting state, and missing-page recovery on the actual
+      endpoint.
+- [ ] Put the readable HTTPS workshop URL next to the QR. Rehearse printed and
+      on-screen scans and typed access over mobile data before distribution.
+
+For a bad release, stop QR distribution, record the incident and revert by
+reviewed change to the last known-good revision or redeploy its approved
+artifact with the same base and origin. Verify the workshop URL, material
+routes and poll state before resuming distribution. For an external poll
+failure, also close submissions at the provider and reconcile the recorded
+ballots before reopening. Rebuilding the hub only changes the hub's poll link
+and instructions.

@@ -2,6 +2,7 @@
   "workshopId": "vibe-coding-2026",
   "id": "P06",
   "name": "StudyBuddy",
-  "description": "AI-powered learning and study assistance.",
-  "status": "published"
+  "description": "Study notes, manual or sample quizzes, and score tracking.",
+  "status": "published",
+  "briefResourceId": "a04-p06"
 }

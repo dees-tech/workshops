@@ -3,5 +3,6 @@
   "id": "P02",
   "name": "SmartSpend",
   "description": "Personal expense tracking and budgeting.",
-  "status": "published"
+  "status": "published",
+  "briefResourceId": "a04-p02"
 }

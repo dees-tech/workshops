@@ -1,6 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { deploymentConfig, sitePath } from "../../src/config/site.mjs";
-import { resourceSchema, workshopSchema } from "../../src/content-schema";
+import {
+  projectSchema,
+  resourceSchema,
+  workshopSchema,
+} from "../../src/content-schema";
 import { validateContent } from "../../src/content-validation";
 import { exampleResource, exampleWorkshop } from "../fixtures/content";
 
@@ -69,6 +73,30 @@ describe("content validation", () => {
     await expect(
       validateContent([workshop], [{ ...resource, body: "" }], []),
     ).rejects.toThrow(/needs a body/);
+  });
+
+  test("project brief references resolve within the project workshop, including drafts", async () => {
+    const project = {
+      id: `${exampleWorkshop.id}/demo-projects/p01.project.json`,
+      data: projectSchema.parse({
+        workshopId: exampleWorkshop.id,
+        id: "P01",
+        name: "Example project",
+        description: "Synthetic candidate.",
+        status: "published",
+        briefResourceId: resource.data.id,
+      }),
+    };
+    const draft = {
+      ...resource,
+      data: { ...resource.data, status: "draft" as const },
+    };
+    await expect(
+      validateContent([workshop], [draft], [project]),
+    ).resolves.toBeUndefined();
+    await expect(validateContent([workshop], [], [project])).rejects.toThrow(
+      /Project brief/,
+    );
   });
 
   test("defaults to coming soon and rejects invalid poll state", () => {

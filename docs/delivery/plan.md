@@ -16,3 +16,24 @@ The owner approved G0 on 9 December 2026 and directed that the local repository 
 ## Decisions to track
 
 Carry the approved G0 specifications into G1. Confirm the intended branding treatment or approve the provisional one for implementation. Confirm owners for content and voting and the minimum event-day content. Decide licensing scope and text before adding a license. Remote creation/connection, visibility, publication, deployment and final QR distribution each depend on the approved G5 release.
+
+## B-G3 approval and B-G4 review
+
+On 9 December 2026 the owner conditionally approved the Workstream A v1.0
+participant inventory, the eight-project catalogue, schema and routing changes,
+copy enhancement and fallback, publication states and separation of facilitator
+materials. The approved materials are now in the canonical workshop tree. The
+owner authorised B-G4 local validation and reserved publication for B-G5.
+
+The curriculum is provisionally 90 minutes. The countdown timer is the
+introductory demo. The facilitator chooses the live build from the audience's
+top three. If a tie affects the shortlist, the facilitator may choose between
+the tied candidates based on technical feasibility, time and resources. State
+the rules before opening the poll.
+
+## B-G4 approval and B-G5 release preparation
+
+On 10 December 2026 the owner approved B-G4 and requested a materials-first
+GitHub Pages release. Voting and undelivered resources stay Coming soon. The
+exact organisation, repository, release revision and hosting destination require
+owner confirmation before remote publication.

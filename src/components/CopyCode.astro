@@ -1,0 +1,38 @@
+<script>
+  if (navigator.clipboard?.writeText) {
+    let label = "project instructions";
+    for (const block of document.querySelectorAll(
+      "[data-copy-code] :is(h2, h3, pre)",
+    )) {
+      if (block.matches("h2, h3")) {
+        label = block.textContent?.trim() || "code block";
+        continue;
+      }
+      const code = block.querySelector("code");
+      if (!code) continue;
+
+      const controls = document.createElement("div");
+      controls.className = "copy-controls actions";
+      const button = document.createElement("button");
+      button.className = "button secondary";
+      button.type = "button";
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", `Copy ${label}`);
+      const status = document.createElement("span");
+      status.setAttribute("role", "status");
+
+      button.addEventListener("click", async () => {
+        status.textContent = "";
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? "");
+          status.textContent = "Copied.";
+        } catch {
+          status.textContent =
+            "Copy failed. Select the text to copy it manually.";
+        }
+      });
+      controls.append(button, status);
+      block.before(controls);
+    }
+  }
+</script>
