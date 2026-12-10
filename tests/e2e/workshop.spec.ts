@@ -68,3 +68,52 @@ test("the workshop deep link and about page are public", async ({ page }) => {
     "https://linkedin.com/company/dees-tech",
   );
 });
+
+test("the workshop links to both versioned starter downloads and their demos", async ({
+  page,
+}) => {
+  const github = "https://github.com/dees-tech/dees-tech-app-starters";
+  const kits = [
+    {
+      title: "Standalone web app starter",
+      name: "standalone",
+      zip: "standalone-web-app",
+    },
+    {
+      title: "Full-stack web app starter",
+      name: "full-stack",
+      zip: "fullstack-web-app",
+    },
+  ];
+
+  await page.goto("workshops/vibe-coding-2026/#further-learning");
+
+  for (const { title, name, zip } of kits) {
+    const tools = page.getByRole("region", {
+      name: "Tools and further learning",
+    });
+    await tools.getByRole("link", { name: title, exact: true }).click();
+    await expect(
+      page.getByRole("link", { name: `Download the ${name} starter ZIP` }),
+    ).toHaveAttribute(
+      "href",
+      `${github}/releases/download/v0.1.0/${zip}-v0.1.0.zip`,
+    );
+    await expect(
+      page.getByRole("link", { name: `Try the ${name} demo` }),
+    ).toHaveAttribute(
+      "href",
+      `https://workshop-${zip === "fullstack-web-app" ? "fullstack" : "standalone"}.dees-tech.com/`,
+    );
+    await expect(
+      page.getByRole("link", { name: "participant quickstart" }),
+    ).toHaveAttribute(
+      "href",
+      `${github}/blob/v0.1.0/docs/delivery/quickstart.md`,
+    );
+    await page
+      .getByRole("link", { name: "Back to tools and further learning" })
+      .click();
+    await expect(page).toHaveURL(/#further-learning$/);
+  }
+});

@@ -28,12 +28,16 @@ const {
   external,
 } = resource.data;
 const content = resource.body?.trim() ? await render(resource) : undefined;
+const furtherLearning = resource.data.type === "further-learning";
+const backSection = furtherLearning ? "further-learning" : "materials";
 ---
 
 <BaseLayout title={title}>
   <p>
-    <a href={`${workshopPath(workshopId)}#materials`}>
-      Back to workshop materials
+    <a href={`${workshopPath(workshopId)}#${backSection}`}>
+      {furtherLearning
+        ? "Back to tools and further learning"
+        : "Back to workshop materials"}
     </a>
   </p>
   <h1>{title}</h1>

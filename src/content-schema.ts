@@ -152,6 +152,6 @@ export const projectSchema = z.strictObject({
 export const contentPattern = {
   workshops: "*.yaml",
   resources:
-    "*/{presentation,participant-workbook,frameworks,prompts,templates,checklists,hackathon-playbook,demo-projects}/**/*.{md,yaml}",
+    "*/{presentation,participant-workbook,frameworks,prompts,templates,checklists,hackathon-playbook,demo-projects,further-learning}/**/*.{md,yaml}",
   projects: "*/demo-projects/**/*.project.json",
 };
