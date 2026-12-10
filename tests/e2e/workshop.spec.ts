@@ -28,7 +28,7 @@ test("mobile attendees can reach the workshop and its essential sections without
   ).toHaveAttribute("href", /\/resources\/participant-workbook\/$/);
   await expect(page.getByText("Available", { exact: true })).toHaveCount(0);
   const presentation = page
-    .getByRole("region", { name: "More" })
+    .getByRole("region", { name: "Additional resources" })
     .getByRole("listitem")
     .filter({ hasText: "Workshop presentation" });
   await expect(presentation.getByText("Coming soon")).toBeVisible();
@@ -124,4 +124,51 @@ test("the workshop links to both versioned starter downloads and their demos", a
       .click();
     await expect(page).toHaveURL(/#further-learning$/);
   }
+});
+
+test("beginners can start a project and find both additional guides", async ({
+  page,
+}) => {
+  await page.goto("workshops/vibe-coding-2026/#start");
+  const start = page.getByRole("region", { name: "Start here" });
+  await start.getByRole("link", { name: "Set up your project" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Draft your project specification" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Open the same folder in your coding agent",
+    }),
+  ).toBeVisible();
+
+  await page
+    .getByRole("link", {
+      name: "comprehensive BUILD prompt library",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Start with no project context" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Set up your project" }),
+  ).toHaveAttribute("href", "../project-setup/");
+
+  await page.goto("workshops/vibe-coding-2026/#more");
+  const resources = page.getByRole("region", { name: "Additional resources" });
+  await resources.getByRole("link", { name: "How to prompt" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make the task specific" }),
+  ).toBeVisible();
+
+  await page.goto("workshops/vibe-coding-2026/#more");
+  await resources
+    .getByRole("link", { name: "Git and GitHub with an AI agent" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Save a working checkpoint" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Recover from a mistake" }),
+  ).toBeVisible();
 });

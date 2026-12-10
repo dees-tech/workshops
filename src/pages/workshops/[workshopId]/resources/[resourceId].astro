@@ -51,7 +51,9 @@ const backSection = furtherLearning ? "further-learning" : "materials";
     <article
       class="prose"
       data-copy-code={
-        ["prompt", "template", "demo"].includes(resource.data.type) || undefined
+        ["prompt", "template", "demo", "further-learning"].includes(
+          resource.data.type,
+        ) || undefined
       }
     >
       <content.Content />

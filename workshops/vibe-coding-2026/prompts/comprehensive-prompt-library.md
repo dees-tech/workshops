@@ -6,12 +6,24 @@ type: "prompt"
 summary: "Sixteen prompts for discovery, implementation, validation and delivery."
 status: "published"
 order: 41
-updated: "2026-12-09"
-version: "1.0.0"
+updated: "2026-12-10"
+version: "1.1.0"
 author: "Dee’s Technologies"
 ---
 
-Use approved project documents as context. Select only the prompts needed for the current task. Review each output and preserve agreed decisions in the repository.
+## Start with no project context
+
+Project context is the information your AI tool needs about who the app is for, what it should do, what is out of scope and how you’ll tell that it works. If you only have an idea, follow [Set up your project](../project-setup/) to choose a starter, draft that information in a blank AI chat and save it in your starter folder.
+
+For discovery prompts P01 and P02, you can start in a conversational AI tool with the project brief or a few sentences describing your user and problem. Paste that text before the prompt and ask the AI to flag assumptions for you to review. Save agreed decisions in `docs/product-specification.md`.
+
+For implementation and testing prompts, open your starter folder in the coding agent first. Give it the task number and the requirement you want it to work on. Use this opening prompt once per new agent session.
+
+```text
+Read AGENTS.md, README.md, docs/product-specification.md and docs/acceptance-criteria.md in the current project folder. Tell me which files you could read, then summarise the approved user journey, scope and acceptance checks. Ask me about anything missing that changes the next step. Wait before editing files.
+```
+
+If the AI tool cannot read your workspace, paste the relevant excerpts. Replace any bracketed placeholders before sending a prompt. Use only the prompts that match your current task and record agreed changes in the project files.
 
 ## P01 — Problem discovery
 

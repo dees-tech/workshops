@@ -34,6 +34,7 @@ const published = (id: string) => {
   };
 };
 const startHere = [
+  published("project-setup"),
   published("participant-workbook"),
   published("prompt-library"),
   published("countdown-timer"),
@@ -64,7 +65,11 @@ const checkAndShip = [
 ].filter((item) => item !== undefined);
 const pitch = published("pitch-template");
 const overview = published("workshop-overview");
-const learningResources = published("learning-resources");
+const additionalResources = [
+  published("how-to-prompt"),
+  published("git-and-github-with-ai"),
+  published("learning-resources"),
+].filter((item) => item !== undefined);
 const curriculum = published("workshop-curriculum");
 const votingGuide = published("audience-voting");
 const presentation = resources.find(({ data }) => data.id === "presentation");
@@ -119,6 +124,7 @@ const presentation = resources.find(({ data }) => data.id === "presentation");
       <a href="#build">Build</a>
       <a href="#projects">Projects</a>
       <a href="#materials">All resources</a>
+      <a href="#more">Additional resources</a>
     </nav>
   )}
 
@@ -256,18 +262,18 @@ const presentation = resources.find(({ data }) => data.id === "presentation");
         )}
       </section>
       <section id="more" class="workshop-section" aria-labelledby="more-title">
-        <h2 id="more-title">More</h2>
+        <h2 id="more-title">Additional resources</h2>
         <ul class="stage-list">
           {overview && (
             <li>
               <a href={overview.href}>Workshop overview</a>
             </li>
           )}
-          {learningResources && (
+          {additionalResources.map((item) => (
             <li>
-              <a href={learningResources.href}>{learningResources.title}</a>
+              <a href={item.href}>{item.title}</a>
             </li>
-          )}
+          ))}
           {presentation && (
             <li>
               {presentation.data.title} <span class="status">Coming soon</span>
