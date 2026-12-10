@@ -73,6 +73,7 @@ const additionalResources = [
 const curriculum = published("workshop-curriculum");
 const votingGuide = published("audience-voting");
 const presentation = resources.find(({ data }) => data.id === "presentation");
+const publishedPresentation = published("presentation");
 ---
 
 <BaseLayout title={title}>
@@ -276,7 +277,20 @@ const presentation = resources.find(({ data }) => data.id === "presentation");
           ))}
           {presentation && (
             <li>
-              {presentation.data.title} <span class="status">Coming soon</span>
+              {publishedPresentation ? (
+                <a href={publishedPresentation.href}>
+                  {publishedPresentation.title}
+                </a>
+              ) : (
+                <>
+                  {presentation.data.title}{" "}
+                  <span class="status">
+                    {presentation.data.unavailable
+                      ? "Unavailable"
+                      : "Coming soon"}
+                  </span>
+                </>
+              )}
             </li>
           )}
         </ul>

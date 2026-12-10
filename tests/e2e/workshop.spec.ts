@@ -27,12 +27,11 @@ test("mobile attendees can reach the workshop and its essential sections without
     start.getByRole("link", { name: "Participant workbook" }),
   ).toHaveAttribute("href", /\/resources\/participant-workbook\/$/);
   await expect(page.getByText("Available", { exact: true })).toHaveCount(0);
-  const presentation = page
-    .getByRole("region", { name: "Additional resources" })
-    .getByRole("listitem")
-    .filter({ hasText: "Workshop presentation" });
-  await expect(presentation.getByText("Coming soon")).toBeVisible();
-  await expect(presentation.getByRole("link")).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("region", { name: "Additional resources" })
+      .getByRole("link", { name: "Workshop presentation", exact: true }),
+  ).toBeVisible();
 
   await page
     .getByRole("navigation", { name: "On this workshop page" })
@@ -201,4 +200,28 @@ test("legacy workshop links redirect to the single-prefix URLs", async ({
   } finally {
     await withScripts.close();
   }
+});
+
+test("the workshop presentation serves the participant PDF", async ({
+  page,
+}) => {
+  await page.goto("vibe-coding-2026/#more");
+  await page
+    .getByRole("link", { name: "Workshop presentation", exact: true })
+    .click();
+  const download = page.getByRole("link", {
+    name: "Download the participant slides (PDF)",
+  });
+  await expect(download).toBeVisible();
+  const href = await download.getAttribute("href");
+
+  expect(
+    href?.endsWith(
+      "/downloads/vibe-coding-2026/presentation/1.3.0/vibe-coding-workshop-participants-v1.3.pdf",
+    ),
+  ).toBe(true);
+  const response = await page.request.get(new URL(href ?? "", page.url()).href);
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
