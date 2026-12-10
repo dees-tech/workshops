@@ -217,7 +217,7 @@ test("the workshop presentation serves the participant PDF", async ({
 
   expect(
     href?.endsWith(
-      "/downloads/vibe-coding-2026/presentation/1.3.0/vibe-coding-workshop-participants-v1.3.pdf",
+      "/downloads/vibe-coding-2026/presentation/1.3.1/vibe-coding-workshop-participants-v1.3.1.pdf",
     ),
   ).toBe(true);
   const response = await page.request.get(new URL(href ?? "", page.url()).href);

@@ -5,11 +5,11 @@ type: slides
 summary: Participant slides for Vibe Coding at the TWB AI Innovation Hackathon 2026.
 status: published
 order: 1
-updated: "2026-12-10"
-version: "1.3.0"
+updated: "2026-12-11"
+version: "1.3.1"
 author: "Dee’s Technologies"
 download:
-  source: presentation/Vibe-Coding-Workshop-Participants-v1.3.pdf
-  basename: vibe-coding-workshop-participants-v1.3.pdf
+  source: presentation/Vibe-Coding-Workshop-Participants-v1.3.1.pdf
+  basename: vibe-coding-workshop-participants-v1.3.1.pdf
   mediaType: application/pdf
   label: Download the participant slides (PDF)

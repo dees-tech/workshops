@@ -15,6 +15,8 @@ Stable HTML detail URLs use `/<workshop-id>/resources/<resource-id>/`. Generated
 
 ## Publication and availability
 
+Describe the kinds of resources available in participant-facing copy. Omit fixed totals and counts by resource type so the copy stays accurate as materials change.
+
 - `draft` and `archived` produce no cards, routes, search/sitemap entries or files. Use an approved replacement notice if an archived item needs an attendee-facing explanation.
 - `coming-soon` exposes approved listing metadata only and never emits a body, destination or file.
 - `published` permits reviewed content and configured destinations. A non-published parent prevents child routes and files.
