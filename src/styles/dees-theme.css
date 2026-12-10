@@ -1,0 +1,19 @@
+/* Approved Dee's theme from the design system. Do not edit these values here. */
+[data-theme="dees"] {
+  --ds-color-surface: #ffffff;
+  --ds-color-canvas: #f6f7f5;
+  --ds-color-text: #102733;
+  --ds-color-muted: #53636c;
+  --ds-color-action: #102733;
+  --ds-color-on-action: #ffffff;
+  --ds-color-border: #687a83;
+  --ds-color-focus: #398b80;
+  --ds-color-error: #9e2525;
+  --ds-color-accent: #286c64;
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-subtle: #c5ded6;
+  --ds-color-on-accent-subtle: #102733;
+  --ds-font-family: Arial, sans-serif;
+  --ds-radius: 8px;
+  --ds-spacing: 16px;
+}

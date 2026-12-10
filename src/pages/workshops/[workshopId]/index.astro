@@ -3,6 +3,7 @@ import ContactLinks from "../../../components/ContactLinks.astro";
 import Projects from "../../../components/Projects.astro";
 import Voting from "../../../components/Voting.astro";
 import { resourcePath } from "../../../config/routes";
+import { sitePath } from "../../../config/site.mjs";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { formatDate } from "../../../publication";
 import { loadCatalogue } from "../../../workshop-content";
@@ -71,29 +72,44 @@ const presentation = resources.find(({ data }) => data.id === "presentation");
 
 <BaseLayout title={title}>
   <section class="hero" aria-labelledby="workshop-title">
-    <p class="meta">
-      {event} <span aria-hidden="true">·</span>{" "}
-      <time datetime={date}>{formatDate(date)}</time>
-    </p>
-    <h1 id="workshop-title">{title}</h1>
-    <p>
-      <strong>{facilitator.name}</strong>
-      <br />
-      {facilitator.designation}
-    </p>
-    {status === "published" ? (
-      <nav class="actions" aria-label="On this workshop page">
-        <a class="button" href="#start">
-          Start here
-        </a>
-        <a class="button secondary" href="#materials">
-          All materials
-        </a>
-        <a href="#projects">Projects</a>
-        <a href="#agenda">Agenda</a>
-      </nav>
-    ) : (
-      <p class="status">Coming soon</p>
+    <div>
+      <p class="meta">
+        {event} <span aria-hidden="true">·</span>{" "}
+        <time datetime={date}>{formatDate(date)}</time>
+      </p>
+      <h1 id="workshop-title">{title}</h1>
+      <p>
+        <strong>{facilitator.name}</strong>
+        <br />
+        {facilitator.designation}
+      </p>
+      {status === "published" ? (
+        <nav class="actions" aria-label="On this workshop page">
+          <a class="button" href="#start">
+            Start here
+          </a>
+          <a class="button secondary" href="#materials">
+            All materials
+          </a>
+          <a href="#projects">Projects</a>
+          <a href="#agenda">Agenda</a>
+        </nav>
+      ) : (
+        <p class="status">Coming soon</p>
+      )}
+    </div>
+    {workshop.id === "vibe-coding-2026" && (
+      <figure class="event-flyer">
+        <img
+          src={sitePath(
+            import.meta.env.BASE_URL,
+            "events/twb-ai-innovation-hackathon-2026.jpg",
+          )}
+          width="1015"
+          height="1024"
+          alt="TWB flyer for the AI Innovation Hackathon, 11–13 December 2026 in Ikoyi, Lagos. Learn. Build. Impact. No coding needed; we teach you on day 1."
+        />
+      </figure>
     )}
   </section>
 

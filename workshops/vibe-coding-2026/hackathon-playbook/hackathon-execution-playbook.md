@@ -17,13 +17,13 @@ The aim is a compelling, verified core journey rather than a large number of inc
 
 Agree one shared specification, acceptance criteria and GitHub repository. Assign product/scope, implementation, quality and pitch responsibilities; people can combine roles. Avoid simultaneous conflicting agent edits. Review changes and preserve recoverable commits.
 
-| BUILD phase    | Suggested share of available time | Exit evidence                                                           |
-| -------------- | --------------------------------: | ----------------------------------------------------------------------- |
-| B — Begin      |                               10% | Problem, users, value hypothesis                                        |
-| U — Understand |                               15% | Primary journey, maximum three must-have features, testable criteria    |
-| I — Implement  |                               40% | Executable increment, actual business logic and persistence as required |
-| L — Learn      |                               20% | Positive/negative tests, defects fixed or disclosed                     |
-| D — Deliver    |                               15% | Verified delivery, pitch rehearsal, fallback                            |
+| BUILD&nbsp;phase         | Suggested share of available time | Exit evidence                                                           |
+| ------------------------ | --------------------------------: | ----------------------------------------------------------------------- |
+| B&nbsp;—&nbsp;Begin      |                               10% | Problem, users, value hypothesis                                        |
+| U&nbsp;—&nbsp;Understand |                               15% | Primary journey, maximum three must-have features, testable criteria    |
+| I&nbsp;—&nbsp;Implement  |                               40% | Executable increment, actual business logic and persistence as required |
+| L&nbsp;—&nbsp;Learn      |                               20% | Positive/negative tests, defects fixed or disclosed                     |
+| D&nbsp;—&nbsp;Deliver    |                               15% | Verified delivery, pitch rehearsal, fallback                            |
 
 These are suggested allocations, not organiser rules. Test during implementation too. Protect the final validation and pitch window; cut optional scope first if time slips.
 

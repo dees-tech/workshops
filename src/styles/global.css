@@ -1,14 +1,20 @@
-/* Provisional tokens until the workshop's use of brand assets is approved. */
+@import "./dees-theme.css";
+
 :root {
   color-scheme: light;
-  --color-background: #f6f8fb;
-  --color-surface: #fff;
-  --color-text: #142033;
-  --color-link: #17438d;
-  --color-line: #dce3ed;
-  --font-body: system-ui, sans-serif;
-  --space-small: 0.75rem;
-  --space-medium: 1.25rem;
+  --color-background: var(--ds-color-canvas);
+  --color-surface: var(--ds-color-surface);
+  --color-text: var(--ds-color-text);
+  --color-muted: var(--ds-color-muted);
+  --color-link: var(--ds-color-accent);
+  --color-line: var(--ds-color-border);
+  --color-action: var(--ds-color-action);
+  --color-on-action: var(--ds-color-on-action);
+  --color-focus: var(--ds-color-focus);
+  --font-body: var(--ds-font-family);
+  --radius: var(--ds-radius);
+  --space-small: calc(var(--ds-spacing) / 2);
+  --space-medium: var(--ds-spacing);
   --space-large: clamp(2rem, 6vw, 5rem);
   --content-width: 68rem;
 }
@@ -17,7 +23,9 @@ body {
   margin: 0;
   color: var(--color-text);
   background: var(--color-background);
-  font: 1rem / 1.65 var(--font-body);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 a {
@@ -26,8 +34,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-link);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 .shell {
@@ -52,10 +60,18 @@ main {
   padding-block: var(--space-large);
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
 h1 {
   max-inline-size: 22ch;
   font-size: clamp(2rem, 6vw, 4rem);
   line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 
 .skip-link:not(:focus) {
@@ -98,8 +114,24 @@ h1 {
   justify-content: space-between;
 }
 
-.site-nav > a {
-  font-weight: 700;
+.site-nav a,
+.stage-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: block;
+  block-size: 2rem;
+  inline-size: auto;
+}
+
+.site-nav li a:hover,
+.stage-nav a:hover {
+  text-decoration: underline;
 }
 
 .site-nav ul,
@@ -112,13 +144,35 @@ h1 {
 .hero {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 1rem;
+  border-radius: var(--radius);
   padding: clamp(1.2rem, 5vw, 3.5rem);
+}
+
+.hero:has(.event-flyer) {
+  display: grid;
+  gap: var(--space-medium);
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .hero:has(.event-flyer) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  }
+}
+
+.event-flyer {
+  margin: 0;
+}
+
+.event-flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
 }
 
 .hero h1 {
   margin: 0.25em 0;
-  letter-spacing: -0.035em;
 }
 
 .hero p {
@@ -136,7 +190,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.75rem;
+  gap: var(--space-small);
   margin-top: var(--space-medium);
   padding-block: 0.55rem;
   background: var(--color-background);
@@ -144,12 +198,7 @@ h1 {
 }
 
 .stage-nav a {
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.stage-nav a:hover {
-  text-decoration: underline;
+  font-weight: 700;
 }
 
 .stage-nav a:focus-visible {
@@ -173,13 +222,18 @@ html {
 }
 
 .button {
-  display: inline-block;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--color-link);
-  border-radius: 0.5rem;
-  background: var(--color-link);
-  color: var(--color-surface);
-  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding: 0.5rem var(--space-medium);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font: inherit;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -189,7 +243,7 @@ html {
 
 .button.secondary {
   background: var(--color-surface);
-  color: var(--color-link);
+  color: var(--color-text);
 }
 
 .workshop-section {
@@ -204,7 +258,7 @@ html {
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 0.85rem;
+  gap: var(--space-medium);
 }
 
 .start-grid {
@@ -271,7 +325,7 @@ section + section > .stage-list {
   box-sizing: border-box;
   height: 100%;
   border: 1px solid var(--color-line);
-  border-radius: 0.7rem;
+  border-radius: var(--radius);
   background: var(--color-surface);
   padding: var(--space-medium);
   overflow-wrap: anywhere;
@@ -288,27 +342,27 @@ section + section > .stage-list {
 }
 
 .meta {
-  color: #40516c;
+  color: var(--color-muted);
   font-size: 0.95rem;
 }
 
 .status {
   display: inline-block;
   padding: 0.12rem 0.55rem;
-  border-radius: 0.3rem;
-  background: #e8edf5;
-  color: #2b3d56;
+  border-radius: var(--radius);
+  background: var(--ds-color-accent-subtle);
+  color: var(--ds-color-on-accent-subtle);
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .status[data-status="Available"] {
-  color: #164533;
-  background: #dcefe6;
+  color: var(--ds-color-on-accent);
+  background: var(--ds-color-accent);
 }
 
 dt {
-  font-weight: 650;
+  font-weight: 700;
 }
 dd {
   margin: 0 0 var(--space-small);
@@ -329,7 +383,7 @@ dd {
   }
   .hero,
   .card {
-    border-color: #888;
+    border-color: var(--color-line);
   }
   .card {
     break-inside: avoid;
@@ -350,6 +404,7 @@ dd {
   padding: 0.4rem;
   border: 1px solid var(--color-line);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .copy-controls button {
@@ -359,6 +414,6 @@ dd {
 
 .prose[data-copy-code] pre {
   padding: var(--space-small);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   white-space: pre-wrap;
 }

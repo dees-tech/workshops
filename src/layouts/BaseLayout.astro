@@ -9,14 +9,20 @@ interface Props {
 
 const { title, indexable = true } = Astro.props;
 const home = sitePath(import.meta.env.BASE_URL);
+const brand = (file: string) =>
+  sitePath(import.meta.env.BASE_URL, `brand/${file}`);
 const canonical =
   Astro.site && indexable ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
-<html lang="en">
+<html lang="en" data-theme="dees">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102733" />
+    <link rel="icon" href={brand("favicon.ico")} sizes="any" />
+    <link rel="icon" href={brand("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={brand("apple-touch-icon.png")} />
     {!indexable && <meta name="robots" content="noindex" />}
     <title>{title} | {companyName}</title>
     {canonical && <link rel="canonical" href={canonical.href} />}
@@ -28,7 +34,15 @@ const canonical =
     <header>
       <div class="shell">
         <nav class="site-nav" aria-label="Main">
-          <a href={home}>Dee's Technologies</a>
+          <a href={home}>
+            <img
+              class="brand-mark"
+              src={brand("dees-wordmark.svg")}
+              alt={companyName}
+              width="92"
+              height="32"
+            />
+          </a>
           <ul>
             <li>
               <a href={sitePath(import.meta.env.BASE_URL, "workshops/")}>
