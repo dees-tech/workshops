@@ -1,10 +1,10 @@
 ---
-import CopyCode from "../../../../components/CopyCode.astro";
+import CopyCode from "../../../components/CopyCode.astro";
 import { render } from "astro:content";
-import { downloadPath, workshopPath } from "../../../../config/routes";
-import BaseLayout from "../../../../layouts/BaseLayout.astro";
-import { formatDate } from "../../../../publication";
-import { publishedResources } from "../../../../workshop-content";
+import { downloadPath, workshopPath } from "../../../config/routes";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatDate } from "../../../publication";
+import { publishedResources } from "../../../workshop-content";
 
 export async function getStaticPaths() {
   return (await publishedResources()).map((resource) => ({

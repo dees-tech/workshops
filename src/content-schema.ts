@@ -47,8 +47,18 @@ const voting = z
     "The selected project must be shortlisted.",
   );
 
+const reservedWorkshopIds = new Set([
+  "about",
+  "catalogue",
+  "downloads",
+  "workshops",
+]);
+
 export const workshopSchema = z.strictObject({
-  id: slug,
+  id: slug.refine(
+    (id) => !reservedWorkshopIds.has(id),
+    "This workshop ID is reserved for a site route.",
+  ),
   title: label,
   event: label,
   date: z.iso.date(),

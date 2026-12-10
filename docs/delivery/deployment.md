@@ -8,6 +8,8 @@ Configure Pages metadata, build from the approved revision, validate and upload 
 
 For manual deployment dispatch the workflow on the approved branch after validating its commit and hosting profile. Record the commit, artifact, Pages URL and smoke test results. For rollback, revert the faulty change on the production branch via the agreed review process, rebuild using the same hosting configuration and verify the resulting deployment against the last known-good release. Preserve the stable workshop route.
 
+Use the canonical workshop path `/<workshop-id>/` relative to the deployment base. On GitHub project Pages, the resulting workshop URL is `https://dees-tech.github.io/workshops/vibe-coding-2026/`. Legacy workshop and resource paths still lead to their canonical destinations.
+
 Once the confirmed production workshop URL works over HTTPS, use an approved offline QR tool to encode that exact URL. Export a print-quality SVG or PNG, add the readable URL alongside it and test the rendered code on iOS and Android, in print and on screen, over mobile data. Verify both scans reach the canonical workshop page without sign-in before distribution.
 
 - [Astro Pages configuration](https://docs.astro.build/en/guides/deploy/github/)

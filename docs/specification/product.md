@@ -5,7 +5,7 @@ Attendees scan a QR code and land directly on the workshop page. From there they
 ## Pages and actions
 
 - Home introduces the hub and links to the featured workshop and directory. The workshop directory lists public workshops. About explains Dee's Technologies and presents confirmed resource and contact links. A static 404 provides links back to the hub and directory.
-- The first workshop lives at `/workshops/vibe-coding-2026/` relative to the site base. The landing page shows overview, agenda, voting and learning-material entry points near the top. Use anchored sections and detail pages only where the material warrants one.
+- The first workshop lives at `/vibe-coding-2026/` relative to the site base. The landing page shows overview, agenda, voting and learning-material entry points near the top. Use anchored sections and detail pages only where the material warrants one.
 - Provide sections or resource entries for the BUILD framework, understanding working software, prompt library, participant workbook, product definition canvas, working software checklist, hackathon execution playbook, demonstration projects, tools and further learning, and continue the conversation.
 - Display availability in words and expose actionable destinations only when available. Confirmed placeholders can appear without a download or detail page. Missing agenda details, workshop materials and external resources require facilitator input.
 - Configure company LinkedIn, company site, facilitator LinkedIn, facilitator digital contact card, business enquiries and GitHub repository independently. Initially only the supplied company LinkedIn URL is confirmed. Access to materials is unconditional.

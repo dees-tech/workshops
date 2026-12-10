@@ -1,7 +1,11 @@
 import { sitePath } from "./site.mjs";
 
+export function cataloguePath() {
+  return sitePath(import.meta.env.BASE_URL, "catalogue/");
+}
+
 export function workshopPath(id: string) {
-  return sitePath(import.meta.env.BASE_URL, `workshops/${id}/`);
+  return sitePath(import.meta.env.BASE_URL, `${id}/`);
 }
 
 export function resourcePath(workshopId: string, resourceId: string) {

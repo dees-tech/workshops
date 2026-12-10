@@ -5,7 +5,7 @@ G2 was authorized and implemented locally on 9 December 2026. G3 remains pending
 ## Delivered
 
 - Featured workshop, directory, About and confirmed contact links, plus 404 recovery to the hub and directory.
-- A reusable workshop page with event facts, facilitator, agenda status, jump links, voting, materials, project catalogue, further learning and contact. The workshop route is `/workshops/vibe-coding-2026/` relative to the configured base. Under the `/workshops` Pages repository base the two path segments are intentional.
+- A reusable workshop page with event facts, facilitator, agenda status, jump links, voting, materials, project catalogue, further learning and contact. The current workshop route is `/vibe-coding-2026/` relative to the configured base. Legacy URLs redirect to that route.
 - Eight candidate summaries from the brief and forthcoming resource records. The workshop record is published in the local static model so attendees can see the hub structure. The live poll state is coming soon and no provider or vote URL is configured.
 - Publication filtering, versioned static downloads, Markdown resource pages and public unavailable notices. Full educational content and candidate details require G3 inputs.
 

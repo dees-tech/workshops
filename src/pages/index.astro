@@ -1,6 +1,5 @@
 ---
-import { sitePath } from "../config/site.mjs";
-import { workshopPath } from "../config/routes";
+import { cataloguePath, workshopPath } from "../config/routes";
 import { formatDate } from "../publication";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { loadCatalogue } from "../workshop-content";
@@ -13,7 +12,7 @@ const workshop = featured?.workshop;
   <section class="hero" aria-labelledby="home-title">
     <h1 id="home-title">Workshop resources</h1>
     <p>Learning materials and activities from Dee's Technologies workshops.</p>
-    <a class="button" href={sitePath(import.meta.env.BASE_URL, "workshops/")}>
+    <a class="button" href={cataloguePath()}>
       Browse workshops
     </a>
   </section>

@@ -65,7 +65,7 @@ test("mobile attendees can reach the workshop and its essential sections without
 });
 
 test("the workshop deep link and about page are public", async ({ page }) => {
-  const response = await page.goto("workshops/vibe-coding-2026/");
+  const response = await page.goto("vibe-coding-2026/");
   expect(response?.status()).toBe(200);
   await expect(
     page.getByRole("heading", { level: 1, name: workshopTitle }),
@@ -96,7 +96,7 @@ test("the workshop links to both versioned starter downloads and their demos", a
     },
   ];
 
-  await page.goto("workshops/vibe-coding-2026/#materials");
+  await page.goto("vibe-coding-2026/#materials");
 
   for (const { title, name, zip } of kits) {
     const build = page.getByRole("region", { name: "Build" });
@@ -129,7 +129,7 @@ test("the workshop links to both versioned starter downloads and their demos", a
 test("beginners can start a project and find both additional guides", async ({
   page,
 }) => {
-  await page.goto("workshops/vibe-coding-2026/#start");
+  await page.goto("vibe-coding-2026/#start");
   const start = page.getByRole("region", { name: "Start here" });
   await start.getByRole("link", { name: "Set up your project" }).click();
   await expect(
@@ -154,14 +154,14 @@ test("beginners can start a project and find both additional guides", async ({
     page.getByRole("link", { name: "Set up your project" }),
   ).toHaveAttribute("href", "../project-setup/");
 
-  await page.goto("workshops/vibe-coding-2026/#more");
+  await page.goto("vibe-coding-2026/#more");
   const resources = page.getByRole("region", { name: "Additional resources" });
   await resources.getByRole("link", { name: "How to prompt" }).click();
   await expect(
     page.getByRole("heading", { name: "Make the task specific" }),
   ).toBeVisible();
 
-  await page.goto("workshops/vibe-coding-2026/#more");
+  await page.goto("vibe-coding-2026/#more");
   await resources
     .getByRole("link", { name: "Git and GitHub with an AI agent" })
     .click();
@@ -171,4 +171,34 @@ test("beginners can start a project and find both additional guides", async ({
   await expect(
     page.getByRole("heading", { name: "Recover from a mistake" }),
   ).toBeVisible();
+});
+
+test("legacy workshop links redirect to the single-prefix URLs", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const base = new URL(baseURL ?? "/");
+  const workshop = new URL("vibe-coding-2026/", base);
+  const library = new URL("resources/comprehensive-prompt-library/", workshop);
+
+  await page.goto("workshops/");
+  await expect(page).toHaveURL(new URL("catalogue/", base).href);
+  await page.goto("workshops/vibe-coding-2026/");
+  await expect(page).toHaveURL(workshop.href);
+  await page.goto(
+    "workshops/vibe-coding-2026/resources/comprehensive-prompt-library/",
+  );
+  await expect(page).toHaveURL(library.href);
+
+  const withScripts = await browser.newPage({ javaScriptEnabled: true });
+  try {
+    const legacy = new URL("workshops/vibe-coding-2026/?source=qr#start", base);
+    await withScripts.goto(legacy.href);
+    await expect(withScripts).toHaveURL(
+      new URL("?source=qr#start", workshop).href,
+    );
+  } finally {
+    await withScripts.close();
+  }
 });

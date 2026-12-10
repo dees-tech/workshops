@@ -1,12 +1,12 @@
 ---
-import ContactLinks from "../../../components/ContactLinks.astro";
-import Projects from "../../../components/Projects.astro";
-import Voting from "../../../components/Voting.astro";
-import { resourcePath } from "../../../config/routes";
-import { sitePath } from "../../../config/site.mjs";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { formatDate } from "../../../publication";
-import { loadCatalogue } from "../../../workshop-content";
+import ContactLinks from "../../components/ContactLinks.astro";
+import Projects from "../../components/Projects.astro";
+import Voting from "../../components/Voting.astro";
+import { resourcePath } from "../../config/routes";
+import { sitePath } from "../../config/site.mjs";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../publication";
+import { loadCatalogue } from "../../workshop-content";
 
 export async function getStaticPaths() {
   return (await loadCatalogue()).map((props) => ({
