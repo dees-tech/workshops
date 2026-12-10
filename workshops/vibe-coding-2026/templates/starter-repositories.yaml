@@ -1,10 +1,13 @@
-workshopId: "vibe-coding-2026"
-id: "starter-repositories"
-title: "Starter repositories"
-type: "template"
-summary: "Validated starter repository links are forthcoming."
-status: "coming-soon"
+workshopId: vibe-coding-2026
+id: starter-repositories
+title: Starter kits
+type: template
+summary: Find the two versioned starter ZIPs and release checksums.
+status: published
 order: 51
-updated: "2026-12-09"
+updated: "2026-12-10"
 version: "0.1.0"
-author: "Dee’s Technologies"
+author: Dee's Technologies
+external:
+  url: https://github.com/dees-tech/dees-tech-app-starters/releases/tag/v0.1.0
+  label: View the v0.1.0 starter release

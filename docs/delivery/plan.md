@@ -37,3 +37,12 @@ On 10 December 2026 the owner approved B-G4 and requested a materials-first
 GitHub Pages release. Voting and undelivered resources stay Coming soon. The
 exact organisation, repository, release revision and hosting destination require
 owner confirmation before remote publication.
+
+## Workstream A v1.1 release preparation
+
+On 10 December 2026 the owner approved the six v1.1 participant resources,
+their established resource mappings and the verified Workstream C v0.1.0
+starter and setup guide integration. The six resources are now in the
+canonical workshop tree. The release retains the 22 approved v1.0 resource
+bodies. Voting and the participant presentation stay Coming soon. The next
+public deployment requires approval of the exact release revision.

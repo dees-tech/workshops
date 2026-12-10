@@ -24,8 +24,15 @@ test("mobile attendees can reach the workshop and its essential sections without
   const workbook = materials
     .getByRole("article")
     .filter({ hasText: "Participant workbook" });
-  await expect(workbook.getByText("Coming soon")).toBeVisible();
-  await expect(workbook.getByRole("link")).toHaveCount(0);
+  await expect(workbook.getByText("Available", { exact: true })).toBeVisible();
+  await expect(
+    workbook.getByRole("link", { name: "Participant workbook" }),
+  ).toHaveAttribute("href", /\/resources\/participant-workbook\/$/);
+  const presentation = materials
+    .getByRole("article")
+    .filter({ hasText: "Workshop presentation" });
+  await expect(presentation.getByText("Coming soon")).toBeVisible();
+  await expect(presentation.getByRole("link")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Live demonstration vote" }).click();
   await expect(page).toHaveURL(/#vote$/);
