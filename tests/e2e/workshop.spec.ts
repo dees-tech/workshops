@@ -41,10 +41,13 @@ test("mobile attendees can reach the workshop and its essential sections without
   const voting = page.getByRole("region", {
     name: "Vote for the live demonstration",
   });
-  await expect(voting.getByText("Coming soon")).toBeVisible();
+  await expect(voting.getByText("Open", { exact: true })).toBeVisible();
   await expect(
     voting.getByRole("link", { name: /rank projects/i }),
-  ).toHaveCount(0);
+  ).toHaveAttribute("href", "https://strawpoll.com/r/T9w9SrNv");
+  await expect(
+    voting.getByRole("img", { name: /scan to open/i }),
+  ).toBeVisible();
   await voting
     .getByRole("link", { name: "Browse demonstration projects" })
     .click();

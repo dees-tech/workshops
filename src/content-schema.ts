@@ -26,6 +26,10 @@ const voting = z
       provider: label,
       url: https,
       methodology: https,
+      qrImage: z
+        .string()
+        .regex(/^events\/[a-z0-9-]+\.png$/)
+        .optional(),
       privacy: label,
     }),
     z.strictObject({
