@@ -72,6 +72,12 @@ test("the workshop deep link and about page are public", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: workshopTitle }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Continue the conversation" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: /on LinkedIn/ }),
+  ).toHaveAttribute("href", "https://linkedin.com/company/dees-tech");
   await page.getByRole("link", { name: "About", exact: true }).click();
   const contact = page.getByRole("region", { name: "Resources and contact" });
   await expect(contact.getByRole("link")).toHaveCount(1);
