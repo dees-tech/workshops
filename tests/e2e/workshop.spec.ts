@@ -30,7 +30,7 @@ test("mobile attendees can reach the workshop and its essential sections without
   await expect(
     page
       .getByRole("region", { name: "Additional resources" })
-      .getByRole("link", { name: "Workshop presentation", exact: true }),
+      .getByRole("link", { name: "Workshop slides", exact: true }),
   ).toBeVisible();
 
   await page
@@ -39,15 +39,23 @@ test("mobile attendees can reach the workshop and its essential sections without
     .click();
   await expect(page).toHaveURL(/#projects$/);
   const voting = page.getByRole("region", {
-    name: "Vote for the live demonstration",
+    name: "Live demonstration poll",
   });
-  await expect(voting.getByText("Open", { exact: true })).toBeVisible();
+  await expect(voting.getByText("Closed", { exact: true })).toBeVisible();
   await expect(
-    voting.getByRole("link", { name: /rank projects/i }),
-  ).toHaveAttribute("href", "https://strawpoll.com/r/T9w9SrNv");
+    page.locator('a[href*="strawpoll.com"], img[src*="project-vote"]'),
+  ).toHaveCount(0);
   await expect(
-    voting.getByRole("img", { name: /scan to open/i }),
-  ).toBeVisible();
+    page.getByText(
+      /before voting|rank your preferred|proposed curriculum|coming soon/i,
+    ),
+  ).toHaveCount(0);
+  await expect(page.getByText(/120-minute session/)).toBeVisible();
+  await voting
+    .getByRole("link", { name: "How project selection worked" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("closed");
+  await page.goBack();
   await voting
     .getByRole("link", { name: "Browse demonstration projects" })
     .click();
@@ -216,10 +224,10 @@ test("the workshop presentation serves the participant PDF", async ({
 }) => {
   await page.goto("vibe-coding-2026/#more");
   await page
-    .getByRole("link", { name: "Workshop presentation", exact: true })
+    .getByRole("link", { name: "Workshop slides", exact: true })
     .click();
   const download = page.getByRole("link", {
-    name: "Download the participant slides (PDF)",
+    name: "Download slides (PDF)",
   });
   await expect(download).toBeVisible();
   const href = await download.getAttribute("href");
@@ -233,4 +241,33 @@ test("the workshop presentation serves the participant PDF", async ({
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
+
+test("the completed session and linked participant materials agree", async ({
+  page,
+}) => {
+  await page.goto("vibe-coding-2026/");
+  await page
+    .getByRole("link", { name: "View the workshop curriculum" })
+    .click();
+  const main = page.getByRole("main");
+  await expect(main).toContainText("120-minute workshop");
+  await expect(main).not.toContainText(
+    /proposed|90-minute|subject to organiser/i,
+  );
+  const minutes = await main
+    .locator("tbody tr td:nth-child(2)")
+    .allTextContents();
+  expect(minutes.map(Number)).toEqual([5, 20, 10, 15, 15, 35, 10, 10, 120]);
+  for (const [slug, version] of [
+    ["workshop-curriculum", "1.1.0"],
+    ["workshop-overview", "1.1.0"],
+    ["participant-workbook", "1.1.1"],
+  ]) {
+    await page.goto("vibe-coding-2026/resources/" + slug + "/");
+    await expect(main).toContainText("Version " + version);
+    await expect(main).not.toContainText(
+      /proposed curriculum|90-minute session/i,
+    );
+  }
 });

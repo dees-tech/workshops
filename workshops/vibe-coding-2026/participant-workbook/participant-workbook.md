@@ -6,12 +6,12 @@ type: "workbook"
 summary: "Use the workshop exercises to record decisions, evidence and next steps."
 status: "published"
 order: 5
-updated: "2026-12-10"
-version: "1.1.0"
+updated: "2026-12-13"
+version: "1.1.1"
 author: "Dee's Technologies"
 ---
 
-Vibe Coding: From Idea to Working Software — Dee’s Technologies
+Vibe Coding: From Idea to Working Software — Dee’s Technology Solutions
 
 Use this workbook alongside the [BUILD framework](../build-framework/), [Quick Start prompts](../prompt-library/), [comprehensive prompt library](../comprehensive-prompt-library/), [countdown timer guide](../countdown-timer/), [project briefs](../../#projects), [product definition canvas](../product-definition-canvas/) and [working software checklist](../working-software-checklist/) in the hub. The core focus is building with AI, not embedding AI in software.
 
@@ -44,7 +44,7 @@ Workshop choices: ChatGPT, Claude or Gemini; Codex or Cursor; GitHub; Cloudflare
 | L     | Use QS04 and working software checklist                    | Actual test results and fixes           |
 | D     | Use QS05 after approval; deploy and repeat tests           | URL, verification and limitations       |
 
-For the five-minute workshop exercise, focus on B and U. Continue I–D during the hackathon. Do not assume a complete application can be delivered in five minutes.
+Use the 35-minute exercise to define the problem, identify users, map the main journey and agree on acceptance criteria. Start implementing the first step if time allows.
 
 ## 4. Architecture decision
 

@@ -98,6 +98,7 @@ const publishedPresentation = published("presentation");
           </a>
           <a href="#projects">Projects</a>
           <a href="#agenda">Agenda</a>
+          {voting.state === "closed" && <a href="#vote">Voting closed</a>}
         </nav>
       ) : (
         <p class="status">Coming soon</p>
@@ -252,12 +253,14 @@ const publishedPresentation = published("presentation");
               </li>
             ))}
           </ol>
+        ) : curriculum ? (
+          <p>{curriculum.summary}</p>
         ) : (
           <p class="status">Coming soon</p>
         )}
         {curriculum && (
           <p>
-            <a href={curriculum.href}>View the proposed curriculum</a>
+            <a href={curriculum.href}>View the workshop curriculum</a>
           </p>
         )}
       </section>

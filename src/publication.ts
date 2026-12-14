@@ -16,8 +16,14 @@ export function resourceAvailability(
     : "Coming soon";
 }
 
-export function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB", {
+export function formatDate(date: string, locale = "en-GB") {
+  let language = "en-GB";
+  try {
+    language = Intl.DateTimeFormat.supportedLocalesOf([locale])[0] ?? language;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+  }
+  return new Intl.DateTimeFormat(language, {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(date));

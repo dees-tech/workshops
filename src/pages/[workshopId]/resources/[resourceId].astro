@@ -1,4 +1,5 @@
 ---
+import { companyName } from "../../../config/site.mjs";
 import CopyCode from "../../../components/CopyCode.astro";
 import { render } from "astro:content";
 import { downloadPath, workshopPath } from "../../../config/routes";
@@ -42,7 +43,10 @@ const backSection = furtherLearning ? "further-learning" : "materials";
   </p>
   <h1>{title}</h1>
   <p class="meta">
-    {author} <span aria-hidden="true">·</span> Updated{" "}
+    {["Dee’s Technologies", "Dee's Technologies"].includes(author)
+      ? companyName
+      : author}{" "}
+    <span aria-hidden="true">·</span> Updated{" "}
     <time datetime={updated}>{formatDate(updated)}</time>{" "}
     <span aria-hidden="true">·</span> Version {version}
   </p>

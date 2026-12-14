@@ -1,4 +1,4 @@
-import { companyLinkedIn } from "./site.mjs";
+import { companyLinkedIn, companyName } from "./site.mjs";
 
 const destinations: {
   companyLinkedIn: string;
@@ -11,7 +11,7 @@ const destinations: {
 
 export const contactLinks = [
   {
-    label: "Dee's Technologies on LinkedIn",
+    label: `${companyName} on LinkedIn`,
     href: destinations.companyLinkedIn,
   },
   { label: "Company website", href: destinations.companyWebsite },

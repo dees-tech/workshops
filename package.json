@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "preview": "astro preview",
-    "build": "astro build",
+    "check:brand": "node scripts/check-brand.mjs",
+    "build": "npm run check:brand && astro build",
     "check": "astro check",
     "lint": "eslint .",
     "format:check": "prettier --check .",
@@ -33,5 +34,8 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
