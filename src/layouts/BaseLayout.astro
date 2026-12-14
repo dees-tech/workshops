@@ -38,10 +38,10 @@ const canonical =
           <a href={home}>
             <img
               class="brand-mark"
-              src={brand("dees-wordmark.svg")}
+              src={brand("dees-logo-primary.svg")}
               alt={companyName}
-              width="92"
-              height="32"
+              width="160"
+              height="72"
             />
           </a>
           <ul>
@@ -59,8 +59,9 @@ const canonical =
       <slot />
     </main>
     <footer>
-      <div class="shell">
-        <a href={companyLinkedIn}>{companyName} on LinkedIn</a>
+      <div class="shell footer-links">
+        <a href="https://www.dees-tech.com/">{companyName}</a>
+        <a href={companyLinkedIn}>Dee’s on LinkedIn</a>
       </div>
     </footer>
   </body>

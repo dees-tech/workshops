@@ -1,4 +1,4 @@
-export const companyName = "Dee's Technologies";
+export const companyName = "Dee’s Technology Solutions";
 export const companyLinkedIn = "https://linkedin.com/company/dees-tech";
 
 /** @param {string} base @param {string} path */

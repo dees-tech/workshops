@@ -1,8 +1,8 @@
 workshopId: vibe-coding-2026
 id: presentation
-title: Workshop presentation
+title: Workshop slides
 type: slides
-summary: Participant slides for Vibe Coding at the TWB AI Innovation Hackathon 2026.
+summary: Original participant slides from 11 December 2026. Project voting has closed.
 status: published
 order: 1
 updated: "2026-12-11"
@@ -12,4 +12,4 @@ download:
   source: presentation/Vibe-Coding-Workshop-Participants-v1.3.1.pdf
   basename: vibe-coding-workshop-participants-v1.3.1.pdf
   mediaType: application/pdf
-  label: Download the participant slides (PDF)
+  label: Download slides (PDF)

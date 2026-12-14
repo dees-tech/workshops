@@ -3,6 +3,7 @@ import { downloadPath } from "../../src/config/routes";
 import { resourceSchema, workshopSchema } from "../../src/content-schema";
 import {
   canPublish,
+  formatDate,
   isListed,
   resourceAvailability,
 } from "../../src/publication";
@@ -81,4 +82,10 @@ test("download URLs preserve literal SemVer build metadata in the static path", 
   expect(downloadPath(resource, "workbook.txt")).toBe(
     "/downloads/example-workshop/example-resource/1.0.0+fixture/workbook.txt",
   );
+});
+
+test("calendar dates use the requested locale with a stable English fallback", () => {
+  expect(formatDate("2026-12-11")).toBe("11 December 2026");
+  expect(formatDate("2026-12-11", "fr-FR")).toBe("11 décembre 2026");
+  expect(formatDate("2026-12-11", "invalid_locale")).toBe("11 December 2026");
 });

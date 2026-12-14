@@ -6,8 +6,8 @@ type: "explainer"
 summary: "Purpose, learning objectives and practical activities."
 status: "published"
 order: 10
-updated: "2026-12-09"
-version: "1.0.0"
+updated: "2026-12-13"
+version: "1.1.0"
 author: "Dee’s Technologies"
 ---
 
@@ -31,6 +31,6 @@ We are all learners. Ask questions, respect different perspectives and experienc
 
 ## Practical activities
 
-Vibe Coding 101 uses a countdown timer. Vibe Coding Pro uses one of the audience's three highest-ranked candidate projects. Participants can apply BUILD to their own ideas.
+The 120-minute workshop on 11 December 2026 included a countdown timer demonstration, a live build and a 35-minute participant exercise. [Project voting has closed](../audience-voting/). You can still choose a [project brief](../../#projects) and work through BUILD independently.
 
-[View the proposed curriculum](../workshop-curriculum/).
+[View the workshop curriculum](../workshop-curriculum/).

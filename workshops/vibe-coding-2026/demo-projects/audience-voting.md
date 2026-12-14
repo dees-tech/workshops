@@ -1,22 +1,18 @@
 ---
 workshopId: "vibe-coding-2026"
 id: "audience-voting"
-title: "What should we build together?"
+title: "Live demonstration poll — closed"
 type: "explainer"
-summary: "Rank candidates and see how the facilitator selects the live demonstration."
+summary: "Voting has closed. Review the project selection process."
 status: "published"
 order: 12
-updated: "2026-12-09"
-version: "1.0.0"
+updated: "2026-12-13"
+version: "1.1.0"
 author: "Dee’s Technologies"
 ---
 
-Rank the eight candidate projects according to your preferences. Consider which idea is most interesting, relevant or valuable to you.
+Voting for the 11 December 2026 workshop has ended. No further votes are being accepted.
 
-The three highest-ranked projects will form the final shortlist. The facilitator will select one of these for the live demonstration, considering available time, tools and resources. The poll uses the selected provider’s documented ranking and scoring method. If a tie affects the shortlist, the facilitator may choose between tied candidates based on technical feasibility, available time and resources. Review these rules and the provider’s scoring method before voting.
+The poll asked participants to rank eight projects. Under the selection rules, the three highest-ranked projects formed the shortlist. The facilitator could choose among them based on time, available tools and technical feasibility. The same considerations applied to ties.
 
-Our objective is not simply to generate code or an attractive interface. We will build software, demonstrate its functionality and validate it against defined acceptance criteria.
-
-The countdown timer is a separate introductory demonstration, not a voting option.
-
-[Browse the candidate projects](../../#projects).
+The countdown timer was a separate introductory demonstration. For independent practice, [browse the eight project briefs](../../#projects) and choose one to build.

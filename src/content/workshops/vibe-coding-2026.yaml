@@ -4,13 +4,8 @@ event: TWB AI Innovation Hackathon 2026
 date: "2026-12-11"
 facilitator:
   name: Oladipupo Aina
-  designation: "Founder & Director, Dee's Technologies"
+  designation: "Founder & Director, Dee’s Technology Solutions"
 status: published
 voting:
-  state: open
-  provider: StrawPoll
-  url: https://strawpoll.com/r/T9w9SrNv
-  methodology: https://strawpoll.com/help/ranking-questions
-  qrImage: events/vibe-coding-2026-project-vote.png
-  privacy: The facilitator will share the voting password in the room. Votes are submitted on StrawPoll.
-updated: "2026-12-11"
+  state: closed
+updated: "2026-12-13"

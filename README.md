@@ -33,6 +33,10 @@ export WORKSHOP_BASE=/ WORKSHOP_SITE=https://workshops.example.test
 npm run build && npm run check:links && npm run test:e2e
 ```
 
-Use `npm run preview` after building to inspect the generated output. For local development without a hosting profile, unset both variables. The workshop hub includes the approved participant materials and eight candidate briefs. Forthcoming material appears without links. Polling stays in the coming-soon state until a provider and destination are approved.
+Use `npm run preview` after building to inspect the generated output. For local development without a hosting profile, unset both variables. The workshop hub includes the approved participant materials and eight candidate briefs. Forthcoming material appears without links. The Vibe Coding workshop is complete. Voting is closed and the 120-minute curriculum is available.
 
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), and [deployment and distribution](docs/delivery/deployment.md). Repository licensing is pending owner approval. A license grant requires approval of the text and its scope.
+
+## Workshop branding
+
+The website and workshop share the pinned Dee’s theme and primary artwork. See [ADR 0005](docs/decisions/0005-workshop-brand.md) for provenance, verification and the public release boundary. Run `npm run check:brand` to verify local assets.

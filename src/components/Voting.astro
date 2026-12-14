@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { voting, projects, guide } = Astro.props;
+const acceptingVotes =
+  voting.state === "open" || voting.state === "coming-soon";
 const labels = {
   "coming-soon": "Coming soon",
   open: "Open",
@@ -21,27 +23,42 @@ const projectName = (id: string) =>
 ---
 
 <section id="vote" class="workshop-section" aria-labelledby="vote-title">
-  <h2 id="vote-title">Vote for the live demonstration</h2>
+  <h2 id="vote-title">
+    {acceptingVotes
+      ? "Vote for the live demonstration"
+      : "Live demonstration poll"}
+  </h2>
   <p
     class="status"
     data-status={voting.state === "open" ? "Available" : undefined}
   >
     {labels[voting.state]}
   </p>
-  <p>
-    Rank your preferred projects. The facilitator will identify the top three
-    using the polling provider’s scoring method and select one for the live
-    build. Time, tooling and infrastructure may inform the final choice.
-  </p>
-  <p>
-    If a tie affects the shortlist, the facilitator may choose between tied
-    candidates based on technical feasibility, available time and resources.
-    Review the selection rules before voting.
-  </p>
+  {voting.state === "open" && (
+    <>
+      {" "}
+      <p>
+        Rank your preferred projects. The facilitator will identify the top
+        three using the polling provider’s scoring method and select one for the
+        live build. Time, tooling and infrastructure may inform the final
+        choice.
+      </p>
+      <p>
+        If a tie affects the shortlist, the facilitator may choose between tied
+        candidates based on technical feasibility, available time and resources.
+        Review the selection rules before voting.
+      </p>
+    </>
+  )}
   {voting.state === "coming-soon" && (
     <p>Browse the candidates while voting is being prepared.</p>
   )}
-  {voting.state === "closed" && <p>Voting has ended.</p>}
+  {voting.state === "closed" && (
+    <p>
+      Voting has closed. You can still explore the project briefs and try a
+      build.
+    </p>
+  )}
   {voting.state === "open" && (
     <>
       <p>
@@ -87,7 +104,11 @@ const projectName = (id: string) =>
   )}
   {guide && (
     <p>
-      <a href={guide}>Read the voting instructions</a>
+      <a href={guide}>
+        {acceptingVotes
+          ? "Read the voting instructions"
+          : "How project selection worked"}
+      </a>
     </p>
   )}
   <p>
