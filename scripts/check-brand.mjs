@@ -10,4 +10,4 @@ for (const [file, expected] of Object.entries(checksums)) {
     "Check approved design-system asset " + file,
   );
 }
-console.log("Verified theme 0.2.0 CSS and approved brand files.");
+console.log("Verified DS-001 Dees theme snapshot and approved brand files.");
