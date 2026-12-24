@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "preview": "astro preview",
+    "export:resources": "WORKSHOP_BASE=/workshops WORKSHOP_SITE=https://dees-tech.github.io npm run build && node scripts/export-resources.mjs && node scripts/compatibility.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "build": "npm run check:brand && astro build",
     "check": "astro check",
@@ -33,7 +34,8 @@
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "css-what": "8.1.0"

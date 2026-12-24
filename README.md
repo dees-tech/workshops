@@ -40,3 +40,5 @@ See [contributing](CONTRIBUTING.md), [security](SECURITY.md), and [deployment an
 ## Workshop branding
 
 The website and workshop share the pinned Dee’s theme and primary artwork. See [ADR 0005](docs/decisions/0005-workshop-brand.md) for provenance, verification and the public release boundary. Run `npm run check:brand` to verify local assets.
+
+The corporate website's Resources pages use a versioned package exported from this repository. See [ADR 0006](docs/decisions/0006-resource-export.md) before changing published material. Run `npm run export:resources` to rebuild the package in `release/`.
